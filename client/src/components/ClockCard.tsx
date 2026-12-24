@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Clock, LogIn, LogOut } from "lucide-react";
 import { apiGet, apiPost, errorMessage } from "../lib/api";
-import { fmt as _y } from "../lib/never";
 import { formatDate, formatTime } from "../lib/cn";
 import { useApiData } from "../hooks/useApiData";
 import { useAuth } from "../context/AuthContext";
@@ -114,4 +113,3 @@ export function ClockCard({ onChanged }: { onChanged?: () => void }) {
   );
 }
 
-export { _y as _unusedClock };
