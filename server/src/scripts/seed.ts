@@ -7,6 +7,7 @@
  * All names, emails, phone numbers and amounts are fictional demo data.
  */
 import bcrypt from "bcryptjs";
+import { Types } from "mongoose";
 import { connectDb, disconnectDb, clearDb } from "../config/db.js";
 import { env } from "../config/env.js";
 import { inclusiveDays, localDateString } from "../lib/dates.js";
@@ -56,16 +57,16 @@ function dateOnlyUtc(value: string): Date {
 /* Reference data                                                      */
 /* ------------------------------------------------------------------ */
 
-const DEPARTMENTS = [
+const DEPARTMENTS: ReadonlyArray<readonly [string, string, string]> = [
   ["Engineering", "Builds and maintains the company's products and platform.", "EMP-0001"],
   ["Human Resources", "People operations, hiring, benefits and employee relations.", "EMP-0008"],
   ["Finance", "Accounting, payroll recordkeeping and financial planning.", "EMP-0011"],
   ["Sales", "New business, account management and customer success.", "EMP-0016"],
   ["Operations", "Workplace, logistics and day-to-day business operations.", "EMP-0021"],
   ["Design", "Product design, brand and marketing creative.", "EMP-0026"],
-] as const;
+];
 
-const JOB_TITLES = [
+const JOB_TITLES: ReadonlyArray<readonly [string, string]> = [
   ["Software Engineer", "Builds features and fixes defects across the product."],
   ["Senior Software Engineer", "Leads technical design and mentors engineers."],
   ["Engineering Manager", "Leads the engineering team and delivery."],
@@ -82,7 +83,7 @@ const JOB_TITLES = [
   ["Design Manager", "Leads product design and brand work."],
   ["Product Designer", "Designs product experiences and interfaces."],
   ["Marketing Specialist", "Runs campaigns and content."],
-] as const;
+];
 
 interface SeedEmployee {
   employeeId: string;
@@ -195,7 +196,7 @@ async function seed() {
         address: `${100 + index * 3} ${STREETS[index % STREETS.length]} Ave, Springfield`,
         department: department._id,
         jobTitle: jobTitle._id,
-        manager: null as unknown,
+        manager: null as Types.ObjectId | null,
         employmentStatus: input.status ?? "active",
         hireDate: dateOnlyUtc(dayOffset(-input.hireDaysAgo)),
         dateOfBirth: new Date(Date.UTC(1988 + (index % 10), (index * 3) % 12, 1 + (index % 27))),
@@ -456,7 +457,20 @@ async function seed() {
       createdBy: hrUser.id,
     });
 
-    const reviewTemplates = [
+    interface SeedReview {
+      cycle: Types.ObjectId;
+      employee: Types.ObjectId;
+      reviewer: string;
+      status: "draft" | "submitted" | "acknowledged" | "completed";
+      rating: number | null;
+      goals: { title: string; description: string; rating: number | null }[];
+      strengths: string;
+      areas: string;
+      comments: string;
+      daysAgo: number;
+    }
+
+    const reviewTemplates: SeedReview[] = [
       {
         cycle: currentCycle._id,
         employee: emp("EMP-0002")._id,

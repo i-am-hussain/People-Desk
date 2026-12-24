@@ -97,13 +97,13 @@ router.get('/', validate(attendanceListQuerySchema, 'query'), async (req, res) =
 
   const filter = conditions.length ? { $and: conditions } : {};
   const dir = query.order === 'asc' ? 1 : -1;
-  const sort = query.sort === 'employee' ? { 'employeeSnapshot': dir } : { date: dir, clockIn: dir };
+  const sort = query.sort === 'employee' ? { date: dir } : { date: dir, clockIn: dir };
 
   const [records, total] = await Promise.all([
     Attendance.find(filter)
       .populate(ATTENDANCE_POPULATE)
       .populate(CORRECTION_POPULATE)
-      .sort(query.sort === 'employee' ? { date: dir } : sort)
+      .sort(sort)
       .skip((query.page - 1) * query.limit)
       .limit(query.limit)
       .lean(),
