@@ -693,4 +693,3 @@ export default function AttendancePage() {
   );
 }
 
-export { todayLabel as _unusedAttendance };
