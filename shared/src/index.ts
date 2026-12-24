@@ -94,11 +94,14 @@ const phoneSchema = z
   .max(30, 'Phone number is too long')
   .regex(/^[0-9+()\-.\s]+$/, 'Phone can contain digits, spaces and + ( ) - . only');
 
-const emptyToUndefined = (value: unknown) =>
-  typeof value === 'string' && value.trim() === '' ? undefined : value;
-
 const optionalText = (max: number) =>
-  z.preprocess(emptyToUndefined, z.string().trim().max(max, `Must be at most ${max} characters`).optional());
+  z.string().trim().max(max, `Must be at most ${max} characters`).optional();
+
+/** An optional date; an empty string means "not provided". */
+const optionalDateOnly = z.union([dateOnlySchema, z.literal('')]).optional();
+
+/** An optional date-time; an empty string means "not provided". */
+const optionalDateTime = z.union([dateTimeSchema, z.literal('')]).optional();
 
 export const passwordSchema = z
   .string()
@@ -200,11 +203,9 @@ export const employeeFieldsSchema = z.object({
   manager: optionalIdSchema,
   employmentStatus: z.enum(EMPLOYMENT_STATUSES).default('active'),
   hireDate: dateOnlySchema.refine(isPastOrToday, 'Hire date cannot be in the future'),
-  dateOfBirth: z.preprocess(
-    emptyToUndefined,
-    dateOnlySchema
-      .refine((value) => value < todayString(), 'Date of birth must be in the past')
-      .optional(),
+  dateOfBirth: optionalDateOnly.refine(
+    (value) => !value || value < todayString(),
+    'Date of birth must be in the past',
   ),
   emergencyContact: emergencyContactSchema.optional(),
 });
@@ -269,7 +270,7 @@ export const attendanceManualSchema = z
     employee: objectIdSchema,
     date: dateOnlySchema.refine(isPastOrToday, 'Date cannot be in the future'),
     clockIn: dateTimeSchema,
-    clockOut: dateTimeSchema.optional().or(z.literal('').transform(() => undefined)),
+    clockOut: optionalDateTime,
     status: z.enum(ATTENDANCE_STATUSES),
     notes: optionalText(300),
   })
@@ -281,7 +282,7 @@ export const attendanceManualSchema = z
 export const attendanceCorrectionSchema = z
   .object({
     clockIn: dateTimeSchema.optional(),
-    clockOut: z.union([dateTimeSchema, z.null()]).optional(),
+    clockOut: z.union([dateTimeSchema, z.literal(""), z.null()]).optional(),
     status: z.enum(ATTENDANCE_STATUSES).optional(),
     reason: z.string().trim().min(3, 'Give a reason (at least 3 characters)').max(300),
   })
@@ -469,8 +470,8 @@ export const documentMetadataSchema = z.object({
   category: z.enum(DOCUMENT_CATEGORIES),
   employee: optionalIdSchema,
   allowedRoles: roleArraySchema,
-  issueDate: z.preprocess(emptyToUndefined, dateOnlySchema.optional()),
-  expiryDate: z.preprocess(emptyToUndefined, dateOnlySchema.optional()),
+  issueDate: optionalDateOnly,
+  expiryDate: optionalDateOnly,
 });
 
 export const updateDocumentSchema = documentMetadataSchema.partial();
@@ -491,8 +492,8 @@ export const announcementSchema = z
     audienceRoles: roleArraySchema,
     priority: z.enum(ANNOUNCEMENT_PRIORITIES).default('normal'),
     pinned: z.boolean().default(false),
-    publishAt: z.preprocess(emptyToUndefined, dateTimeSchema.optional()),
-    expiresAt: z.preprocess(emptyToUndefined, dateTimeSchema.optional()),
+    publishAt: optionalDateTime,
+    expiresAt: optionalDateTime,
     isActive: z.boolean().default(true),
   })
   .refine((data) => !data.publishAt || !data.expiresAt || Date.parse(data.expiresAt) > Date.parse(data.publishAt), {
@@ -506,8 +507,8 @@ export const updateAnnouncementSchema = z.object({
   audienceRoles: roleArraySchema.optional(),
   priority: z.enum(ANNOUNCEMENT_PRIORITIES).optional(),
   pinned: z.boolean().optional(),
-  publishAt: z.preprocess(emptyToUndefined, dateTimeSchema.optional()),
-  expiresAt: z.union([dateTimeSchema, z.null()]).optional(),
+  publishAt: optionalDateTime,
+  expiresAt: z.union([dateTimeSchema, z.literal(""), z.null()]).optional(),
   isActive: z.boolean().optional(),
 });
 

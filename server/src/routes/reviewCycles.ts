@@ -1,11 +1,10 @@
 import { Router } from "express";
 import { Types } from "mongoose";
-import {
-  reviewCycleSchema,
-  updateReviewCycleSchema,
-  type ReviewCycleInput,
-  type UpdateReviewCycleInput,
-} from "@ems/shared";
+import type { z } from "zod";
+import { reviewCycleSchema, updateReviewCycleSchema } from "@ems/shared";
+
+type ReviewCycleInput = z.output<typeof reviewCycleSchema>;
+type UpdateReviewCycleInput = z.output<typeof updateReviewCycleSchema>;
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 import { bodyOf, paramOf, sendData } from "../lib/http.js";

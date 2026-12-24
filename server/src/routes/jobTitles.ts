@@ -1,5 +1,9 @@
 import { Router } from 'express';
-import { jobTitleSchema, updateJobTitleSchema, type JobTitleInput, type UpdateJobTitleInput } from '@ems/shared';
+import type { z } from 'zod';
+import { jobTitleSchema, updateJobTitleSchema } from '@ems/shared';
+
+type JobTitleInput = z.output<typeof jobTitleSchema>;
+type UpdateJobTitleInput = z.output<typeof updateJobTitleSchema>;
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { bodyOf, paramOf, sendData } from '../lib/http.js';

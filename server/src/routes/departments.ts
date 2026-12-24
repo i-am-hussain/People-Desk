@@ -1,6 +1,10 @@
 import { Router } from 'express';
 import { Types } from 'mongoose';
-import { departmentSchema, updateDepartmentSchema, type DepartmentInput, type UpdateDepartmentInput } from '@ems/shared';
+import type { z } from 'zod';
+import { departmentSchema, updateDepartmentSchema } from '@ems/shared';
+
+type DepartmentInput = z.output<typeof departmentSchema>;
+type UpdateDepartmentInput = z.output<typeof updateDepartmentSchema>;
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { bodyOf, paramOf, sendData } from '../lib/http.js';

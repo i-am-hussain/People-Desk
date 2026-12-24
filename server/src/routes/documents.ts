@@ -1,11 +1,13 @@
 import { Router } from "express";
 import { Types } from "mongoose";
+import type { z } from "zod";
 import {
   documentListQuerySchema,
   documentMetadataSchema,
   updateDocumentSchema,
-  type DocumentMetadataInput,
 } from "@ems/shared";
+
+type DocumentMetadataInput = z.output<typeof documentMetadataSchema>;
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { normalizeDocumentBody, validate } from "../middleware/validate.js";
 import { uploadDocumentFile, removeStoredFile, resolveStoredFile } from "../middleware/upload.js";

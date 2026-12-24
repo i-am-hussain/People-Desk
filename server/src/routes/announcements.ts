@@ -1,13 +1,15 @@
 import { Router } from "express";
 import { Types } from "mongoose";
+import type { z } from "zod";
 import type { Role } from "@ems/shared";
 import {
   announcementListQuerySchema,
   announcementSchema,
   updateAnnouncementSchema,
-  type AnnouncementInput,
-  type UpdateAnnouncementInput,
 } from "@ems/shared";
+
+type AnnouncementInput = z.output<typeof announcementSchema>;
+type UpdateAnnouncementInput = z.output<typeof updateAnnouncementSchema>;
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 import { bodyOf, paginationMeta, paramOf, queryOf, sendData } from "../lib/http.js";
