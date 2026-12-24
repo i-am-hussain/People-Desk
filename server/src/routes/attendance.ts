@@ -96,8 +96,8 @@ router.get('/', validate(attendanceListQuerySchema, 'query'), async (req, res) =
   }
 
   const filter = conditions.length ? { $and: conditions } : {};
-  const dir = query.order === 'asc' ? 1 : -1;
-  const sort = query.sort === 'employee' ? { date: dir } : { date: dir, clockIn: dir };
+  const dir: 1 | -1 = query.order === 'asc' ? 1 : -1;
+  const sort: Record<string, 1 | -1> = query.sort === 'employee' ? { date: dir } : { date: dir, clockIn: dir };
 
   const [records, total] = await Promise.all([
     Attendance.find(filter)
