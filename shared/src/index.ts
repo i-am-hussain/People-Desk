@@ -269,12 +269,16 @@ export const attendanceManualSchema = z
   .object({
     employee: objectIdSchema,
     date: dateOnlySchema.refine(isPastOrToday, 'Date cannot be in the future'),
-    clockIn: dateTimeSchema,
+    clockIn: optionalDateTime,
     clockOut: optionalDateTime,
     status: z.enum(ATTENDANCE_STATUSES),
     notes: optionalText(300),
   })
-  .refine((data) => !data.clockOut || Date.parse(data.clockOut) > Date.parse(data.clockIn), {
+  .refine((data) => data.status === 'absent' || !!data.clockIn, {
+    message: 'Clock-in time is required',
+    path: ['clockIn'],
+  })
+  .refine((data) => !data.clockOut || !data.clockIn || Date.parse(data.clockOut) > Date.parse(data.clockIn), {
     message: 'Clock-out must be after clock-in',
     path: ['clockOut'],
   });

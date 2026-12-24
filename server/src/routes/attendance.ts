@@ -210,7 +210,7 @@ router.post('/manual', requireRole('admin', 'hr'), validate(attendanceManualSche
   }
 
   const isAbsent = input.status === 'absent';
-  const clockIn = isAbsent ? null : new Date(input.clockIn);
+  const clockIn = isAbsent || !input.clockIn ? null : new Date(input.clockIn);
   const clockOut = isAbsent || !input.clockOut ? null : new Date(input.clockOut);
 
   const record = await Attendance.create({
