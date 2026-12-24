@@ -135,8 +135,8 @@ router.post("/", requireRole("admin", "hr"), uploadDocumentFile, normalizeDocume
       category: input.category,
       employee: input.employee ?? null,
       allowedRoles: input.allowedRoles,
-      issueDate: input.issueDate ?? null,
-      expiryDate: input.expiryDate ?? null,
+      issueDate: input.issueDate || null,
+      expiryDate: input.expiryDate || null,
       file: req.file
         ? {
             originalName: req.file.originalname,
@@ -214,8 +214,8 @@ router.patch("/:id", requireRole("admin", "hr"), validate(updateDocumentSchema),
   if (input.category !== undefined) updates.category = input.category;
   if (input.employee !== undefined) updates.employee = input.employee;
   if (input.allowedRoles !== undefined) updates.allowedRoles = input.allowedRoles;
-  if (input.issueDate !== undefined) updates.issueDate = input.issueDate ?? null;
-  if (input.expiryDate !== undefined) updates.expiryDate = input.expiryDate ?? null;
+  if (input.issueDate !== undefined) updates.issueDate = input.issueDate || null;
+  if (input.expiryDate !== undefined) updates.expiryDate = input.expiryDate || null;
 
   await DocumentModel.updateOne({ _id: id }, { $set: updates });
   await recordAudit({
