@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Download, FileText, Pencil, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Download, FileText, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import type { Role } from "@ems/shared";
 import {
   ALLOWED_UPLOAD_MIME_TYPES,
@@ -634,4 +634,3 @@ export default function DocumentsPage() {
   );
 }
 
-export { Upload as _unusedUpload };

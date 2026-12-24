@@ -32,7 +32,7 @@ import {
   Tabs,
   Textarea,
 } from "../components/ui";
-import type { LeaveRequest, LeaveStatus, LeaveType } from "../types";
+import type { LeaveRequest, LeaveStatus } from "../types";
 
 const PAGE_SIZE = 8;
 
@@ -642,4 +642,3 @@ export default function LeavePage() {
   );
 }
 
-export type { LeaveType };

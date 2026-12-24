@@ -13,19 +13,13 @@ import { bodyOf, paginationMeta, paramOf, queryOf, sendData } from '../lib/http.
 import { conflict, forbidden, notFound, unprocessable } from '../lib/errors.js';
 import { fromDateOnly } from '../lib/dates.js';
 import { recordAudit } from '../lib/audit.js';
-import { escapeRegex, searchFilter } from '../lib/query.js';
+import { escapeRegex } from '../lib/query.js';
 import {
   employeeBasic,
   employeeDetail,
   employeeOption,
 } from '../lib/serialize.js';
-import {
-  canViewEmployee,
-  getTeamEmployeeIds,
-  isAdminOrHr,
-  isDirectManager,
-  isSelf,
-} from '../lib/permissions.js';
+import { canViewEmployee, isAdminOrHr, isDirectManager, isSelf } from '../lib/permissions.js';
 import { Employee } from '../models/Employee.js';
 import { Department } from '../models/Department.js';
 import { JobTitle } from '../models/JobTitle.js';
@@ -490,6 +484,5 @@ router.post('/:id/restore', requireRole('admin', 'hr'), async (req, res) => {
   sendData(res, employeeDetail(await findEmployeeOr404(id), true));
 });
 
-export { getTeamEmployeeIds, searchFilter };
 
 export default router;

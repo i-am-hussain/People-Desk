@@ -1,7 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import {
-  ROLES,
   createUserSchema,
   resetPasswordSchema,
   updateUserSchema,
@@ -12,7 +11,7 @@ import {
 import { authenticate, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { bodyOf, paginationMeta, paramOf, queryOf, sendData } from '../lib/http.js';
-import { conflict, forbidden, notFound } from '../lib/errors.js';
+import { conflict, notFound } from '../lib/errors.js';
 import { recordAudit } from '../lib/audit.js';
 import { searchFilter } from '../lib/query.js';
 import { publicUser } from '../lib/serialize.js';
@@ -244,6 +243,5 @@ router.delete('/:id', requireRole('admin'), async (req, res) => {
   sendData(res, { user: await getPublicUser(id) });
 });
 
-export const ROLE_VALUES = ROLES;
 
 export default router;

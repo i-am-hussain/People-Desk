@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, Pencil, Plus, Trash2, Wallet } from "lucide-react";
-import type { z } from "zod";
-import { createPayrollSchema, type DeductionInput } from "@ems/shared";
+import { createPayrollSchema } from "@ems/shared";
 import { apiDelete, apiGet, apiPatch, apiPost, errorMessage, type PaginationMeta } from "../lib/api";
 import { formatDate, formatMoney, titleCase } from "../lib/cn";
 import { mergeErrors, zodFieldErrors } from "../lib/validation";
@@ -742,4 +741,3 @@ export default function PayrollPage() {
   );
 }
 
-export type { DeductionInput };

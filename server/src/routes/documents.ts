@@ -12,7 +12,7 @@ import { authenticate, requireRole } from "../middleware/auth.js";
 import { normalizeDocumentBody, validate } from "../middleware/validate.js";
 import { uploadDocumentFile, removeStoredFile, resolveStoredFile } from "../middleware/upload.js";
 import { bodyOf, paginationMeta, paramOf, queryOf, sendData } from "../lib/http.js";
-import { badRequest, forbidden, notFound, unprocessable } from "../lib/errors.js";
+import { forbidden, notFound, unprocessable } from "../lib/errors.js";
 import { escapeRegex } from "../lib/query.js";
 import { recordAudit } from "../lib/audit.js";
 import { isAdminOrHr, refId } from "../lib/permissions.js";
@@ -253,6 +253,5 @@ router.delete("/:id", requireRole("admin", "hr"), async (req, res) => {
   sendData(res, null);
 });
 
-export { badRequest };
 
 export default router;

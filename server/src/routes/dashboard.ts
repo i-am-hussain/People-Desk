@@ -3,7 +3,7 @@ import { Types } from "mongoose";
 import { authenticate } from "../middleware/auth.js";
 import { sendData } from "../lib/http.js";
 import { addDays, localDateString } from "../lib/dates.js";
-import { getTeamEmployeeIds, isAdminOrHr, isManager, isSelf, refId } from "../lib/permissions.js";
+import { getTeamEmployeeIds, isAdminOrHr, isManager } from "../lib/permissions.js";
 import { auditView, leaveView, announcementView, attendanceView } from "../lib/serialize.js";
 import { visibleAnnouncementFilter } from "./announcements.js";
 import { Employee } from "../models/Employee.js";
@@ -308,6 +308,5 @@ router.get("/", async (req, res) => {
   });
 });
 
-export { isSelf, refId };
 
 export default router;

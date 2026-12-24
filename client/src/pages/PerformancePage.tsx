@@ -49,8 +49,6 @@ import type {
 
 const PAGE_SIZE = 8;
 
-type ReviewFormPayload = z.output<typeof createReviewSchema>;
-type CycleFormPayload = z.output<typeof reviewCycleSchema>;
 
 function RatingDisplay({ value }: { value: number | null }) {
   if (!value) return <span className="text-xs text-slate-400">Not rated</span>;
@@ -164,9 +162,7 @@ function ReviewFormModal({
   const cycleChoices = cycles.filter(
     (item) => item.status !== "closed" || item.id === cycle,
   );
-  const employeeChoices = employees.filter(
-    (item) => item.id !== review?.employee.id || true,
-  );
+  const employeeChoices = employees;
 
   const updateGoal = (index: number, field: keyof GoalRow, value: string) => {
     setGoals((current) =>
@@ -816,9 +812,6 @@ function CycleFormModal({
     }
   };
 
-  const payload: CycleFormPayload | null = null;
-  void payload;
-
   return (
     <Modal
       open={open}
@@ -1445,4 +1438,3 @@ export default function PerformancePage() {
   );
 }
 
-export type { ReviewStatus };
