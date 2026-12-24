@@ -201,7 +201,7 @@ export const employeeFieldsSchema = z.object({
   department: objectIdSchema,
   jobTitle: objectIdSchema,
   manager: optionalIdSchema,
-  employmentStatus: z.enum(EMPLOYMENT_STATUSES).default('active'),
+  employmentStatus: z.enum(EMPLOYMENT_STATUSES),
   hireDate: dateOnlySchema.refine(isPastOrToday, 'Hire date cannot be in the future'),
   dateOfBirth: optionalDateOnly.refine(
     (value) => !value || value < todayString(),
@@ -210,8 +210,12 @@ export const employeeFieldsSchema = z.object({
   emergencyContact: emergencyContactSchema.optional(),
 });
 
-export const createEmployeeSchema = employeeFieldsSchema;
+/** New employees default to active unless a status is given explicitly. */
+export const createEmployeeSchema = employeeFieldsSchema.extend({
+  employmentStatus: z.enum(EMPLOYMENT_STATUSES).default('active'),
+});
 
+/** Partial update: only the keys present in the request are kept (no defaults injected). */
 export const updateEmployeeSchema = employeeFieldsSchema.partial();
 
 /** Fields an employee may change on their own record. */
@@ -240,22 +244,33 @@ export const employeeListQuerySchema = z.object({
 /* Organization                                                        */
 /* ------------------------------------------------------------------ */
 
-export const departmentSchema = z.object({
+const departmentFields = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(80, 'Name is too long'),
   description: optionalText(300),
   head: optionalIdSchema,
+});
+
+export const departmentSchema = departmentFields.extend({
   isActive: z.boolean().default(true),
 });
 
-export const updateDepartmentSchema = departmentSchema.partial();
+/** Partial update: no defaults are injected, so only the keys sent by the client change. */
+export const updateDepartmentSchema = departmentFields.extend({
+  isActive: z.boolean().optional(),
+});
 
-export const jobTitleSchema = z.object({
+const jobTitleFields = z.object({
   title: z.string().trim().min(2, 'Title must be at least 2 characters').max(80, 'Title is too long'),
   description: optionalText(300),
+});
+
+export const jobTitleSchema = jobTitleFields.extend({
   isActive: z.boolean().default(true),
 });
 
-export const updateJobTitleSchema = jobTitleSchema.partial();
+export const updateJobTitleSchema = jobTitleFields.extend({
+  isActive: z.boolean().optional(),
+});
 
 /* ------------------------------------------------------------------ */
 /* Attendance                                                          */
@@ -365,14 +380,17 @@ const reviewCycleFields = z.object({
   description: optionalText(500),
   startDate: dateOnlySchema,
   endDate: dateOnlySchema,
-  status: z.enum(REVIEW_CYCLE_STATUSES).default('draft'),
+  status: z.enum(REVIEW_CYCLE_STATUSES),
 });
 
-export const reviewCycleSchema = reviewCycleFields.refine((data) => data.endDate >= data.startDate, {
-  message: 'End date must be on or after the start date',
-  path: ['endDate'],
-});
+export const reviewCycleSchema = reviewCycleFields
+  .extend({ status: z.enum(REVIEW_CYCLE_STATUSES).default('draft') })
+  .refine((data) => data.endDate >= data.startDate, {
+    message: 'End date must be on or after the start date',
+    path: ['endDate'],
+  });
 
+/** Partial update without defaults: a status change is never undone by an omitted status. */
 export const updateReviewCycleSchema = reviewCycleFields.partial();
 
 export const reviewGoalSchema = z.object({
@@ -385,15 +403,20 @@ const reviewBaseSchema = z.object({
   cycle: objectIdSchema,
   employee: objectIdSchema,
   reviewer: objectIdSchema.optional(),
-  goals: z.array(reviewGoalSchema).max(20, 'At most 20 goals').default([]),
+  goals: z.array(reviewGoalSchema).max(20, 'At most 20 goals'),
   overallRating: z.number().int().min(1).max(5).nullable().optional(),
   strengths: optionalText(2000),
   areasForImprovement: optionalText(2000),
   comments: optionalText(2000),
+  status: z.enum(REVIEW_STATUSES),
+});
+
+export const createReviewSchema = reviewBaseSchema.extend({
+  goals: z.array(reviewGoalSchema).max(20, 'At most 20 goals').default([]),
   status: z.enum(REVIEW_STATUSES).default('draft'),
 });
 
-export const createReviewSchema = reviewBaseSchema;
+/** Partial update: the parsed body contains only the keys the client sent. */
 export const updateReviewSchema = reviewBaseSchema.partial();
 
 export const reviewListQuerySchema = z.object({
@@ -425,7 +448,7 @@ const payrollFields = z.object({
   periodEnd: dateOnlySchema,
   payDate: dateOnlySchema,
   grossPay: moneySchema,
-  deductions: z.array(deductionSchema).max(30, 'At most 30 deductions').default([]),
+  deductions: z.array(deductionSchema).max(30, 'At most 30 deductions'),
   currency: z
     .string()
     .trim()
@@ -435,6 +458,7 @@ const payrollFields = z.object({
 });
 
 export const createPayrollSchema = payrollFields
+  .extend({ deductions: z.array(deductionSchema).max(30, 'At most 30 deductions').default([]) })
   .refine((data) => data.periodEnd >= data.periodStart, {
     message: 'Period end must be on or after the period start',
     path: ['periodEnd'],

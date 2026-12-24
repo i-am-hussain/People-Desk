@@ -3,6 +3,10 @@ import { refId } from './permissions.js';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+/** True only when a reference was populated with a real document (not a raw ObjectId). */
+const isPopulated = (value: any, key: string): boolean =>
+  !!value && typeof value === 'object' && typeof value[key] === 'string' && value[key].length > 0;
+
 export function publicUser(user: any) {
   if (!user) return null;
   const employee = user.employee;
@@ -113,7 +117,7 @@ export function employeeOption(employee: any) {
 }
 
 export function attendanceView(record: any) {
-  const employee = record.employee && typeof record.employee === 'object' ? record.employee : null;
+  const employee = isPopulated(record.employee, 'firstName') ? record.employee : null;
   return {
     id: String(record._id),
     employee: employee
@@ -155,8 +159,8 @@ export function attendanceView(record: any) {
 }
 
 export function leaveView(request: any) {
-  const employee = request.employee && typeof request.employee === 'object' ? request.employee : null;
-  const reviewer = request.reviewer && typeof request.reviewer === 'object' ? request.reviewer : null;
+  const employee = isPopulated(request.employee, 'firstName') ? request.employee : null;
+  const reviewer = isPopulated(request.reviewer, 'name') ? request.reviewer : null;
   return {
     id: String(request._id),
     employee: employee
@@ -186,9 +190,9 @@ export function leaveView(request: any) {
 }
 
 export function reviewView(review: any) {
-  const employee = review.employee && typeof review.employee === 'object' ? review.employee : null;
-  const reviewer = review.reviewer && typeof review.reviewer === 'object' ? review.reviewer : null;
-  const cycle = review.cycle && typeof review.cycle === 'object' ? review.cycle : null;
+  const employee = isPopulated(review.employee, 'firstName') ? review.employee : null;
+  const reviewer = isPopulated(review.reviewer, 'name') ? review.reviewer : null;
+  const cycle = isPopulated(review.cycle, 'name') ? review.cycle : null;
   return {
     id: String(review._id),
     cycle: cycle
@@ -225,7 +229,7 @@ export function reviewView(review: any) {
 }
 
 export function payrollView(record: any) {
-  const employee = record.employee && typeof record.employee === 'object' ? record.employee : null;
+  const employee = isPopulated(record.employee, 'firstName') ? record.employee : null;
   return {
     id: String(record._id),
     employee: employee
@@ -254,8 +258,8 @@ export function payrollView(record: any) {
 }
 
 export function documentView(doc: any) {
-  const employee = doc.employee && typeof doc.employee === 'object' ? doc.employee : null;
-  const uploadedBy = doc.uploadedBy && typeof doc.uploadedBy === 'object' ? doc.uploadedBy : null;
+  const employee = isPopulated(doc.employee, 'firstName') ? doc.employee : null;
+  const uploadedBy = isPopulated(doc.uploadedBy, 'name') ? doc.uploadedBy : null;
   return {
     id: String(doc._id),
     title: doc.title,
@@ -287,7 +291,7 @@ export function documentView(doc: any) {
 }
 
 export function announcementView(announcement: any) {
-  const author = announcement.author && typeof announcement.author === 'object' ? announcement.author : null;
+  const author = isPopulated(announcement.author, 'name') ? announcement.author : null;
   return {
     id: String(announcement._id),
     title: announcement.title,
@@ -307,7 +311,11 @@ export function announcementView(announcement: any) {
 export function auditView(log: any) {
   return {
     id: String(log._id),
-    actor: log.actor && typeof log.actor === 'object' ? { id: String(log.actor._id), name: log.actor.name } : log.actor ? { id: String(log.actor), name: log.actorName ?? 'Unknown' } : null,
+    actor: isPopulated(log.actor, 'name')
+      ? { id: String(log.actor._id), name: log.actor.name }
+      : log.actor
+        ? { id: String(log.actor), name: log.actorName ?? 'Unknown' }
+        : null,
     actorName: log.actorName ?? 'System',
     actorRole: log.actorRole ?? null,
     action: log.action,

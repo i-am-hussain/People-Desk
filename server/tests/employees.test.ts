@@ -123,13 +123,13 @@ describe("Employee CRUD", () => {
     expect(page1.body.meta.total).toBe(7);
     expect(page1.body.meta.totalPages).toBe(4);
     expect(page1.body.data).toHaveLength(2);
-    // Sorted by last name: Engineer (Elliot), Engineer (Erin), Hr, Manager...
+    // Sorted by last name: Engineer (Elliot), Engineer (Erin), Hr, Manager, New, Salesman, Seller.
     expect(page1.body.data[0].lastName).toBe("Engineer");
     expect(page1.body.data[0].firstName).toBe("Elliot");
 
     const page4 = await hr.get("/api/employees").query({ page: 4, limit: 2, sort: "name", order: "asc" });
     expect(page4.body.data).toHaveLength(1);
-    expect(page4.body.data[0].lastName).toBe("Salesman");
+    expect(page4.body.data[0].lastName).toBe("Seller");
 
     const search = await hr.get("/api/employees").query({ search: "nora" });
     expect(search.body.meta.total).toBe(1);
@@ -147,7 +147,7 @@ describe("Employee CRUD", () => {
     ).toBe(true);
 
     const sortedDesc = await hr.get("/api/employees").query({ sort: "employeeId", order: "desc", limit: 1 });
-    expect(sortedDesc.body.data[0].employeeId).toBe("EMP-SALES1");
+    expect(sortedDesc.body.data[0].employeeId).toBe("EMP-SALMGR");
 
     const invalidQuery = await hr.get("/api/employees").query({ sort: "passwordHash" });
     expect(invalidQuery.status).toBe(422);
@@ -285,7 +285,7 @@ describe("Employee CRUD", () => {
       .patch(`/api/employees/${ctx.employees.manager.id}`)
       .send({ manager: ctx.employees.eng1.id });
     expect(circular.status).toBe(422);
-    expect(circular.body.error.message).toMatch(/circular/i);
+    expect(circular.body.error.message).toMatch(/cannot report to one of their own reports/i);
 
     const selfManager = await hr
       .patch(`/api/employees/${ctx.employees.eng1.id}`)

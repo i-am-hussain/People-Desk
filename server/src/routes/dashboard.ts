@@ -277,6 +277,7 @@ router.get("/", async (req, res) => {
         status: { $in: ["pending", "approved"] },
         endDate: { $gte: today },
       })
+        .populate(LEAVE_POPULATE)
         .sort({ startDate: 1 })
         .limit(3)
         .lean(),
@@ -285,7 +286,7 @@ router.get("/", async (req, res) => {
       DocumentModel.countDocuments({
         $or: [{ employee: selfId }, { allowedRoles: user.role }],
       }),
-      LeaveRequest.find({ employee: selfId }).sort({ createdAt: -1 }).limit(3).lean(),
+      LeaveRequest.find({ employee: selfId }).populate(LEAVE_POPULATE).sort({ createdAt: -1 }).limit(3).lean(),
     ]);
 
   sendData(res, {

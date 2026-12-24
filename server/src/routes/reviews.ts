@@ -53,7 +53,8 @@ function normalizeGoals(goals: CreateInput['goals'] | undefined) {
 async function canViewReview(user: AuthUser, review: { employee?: unknown; reviewer?: unknown; status?: string }) {
   if (isAdminOrHr(user)) return true;
   if (refId(review.reviewer) === user.id) return true;
-  if (isSelf(user, refId(review.employee))) return true;
+  // The subject can only see a review once the reviewer has submitted it.
+  if (isSelf(user, refId(review.employee))) return review.status !== 'draft';
   if (isManager(user) && review.status !== 'draft') {
     const team = await getTeamEmployeeIds(user.employeeId);
     return team.includes(refId(review.employee));
