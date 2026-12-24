@@ -596,12 +596,12 @@ export default function DashboardPage() {
           <Alert tone="warning">Some dashboard data may be out of date. {error.message}</Alert>
         </div>
       ) : null}
-      {data.role === "admin" || data.role === "hr" ? (
-        <AdminDashboardView data={data} />
+      {data.role === "employee" ? (
+        <EmployeeDashboardView data={data} onChanged={reload} />
       ) : data.role === "manager" ? (
         <ManagerDashboardView data={data} />
       ) : (
-        <EmployeeDashboardView data={data} onChanged={reload} />
+        <AdminDashboardView data={data} />
       )}
     </div>
   );
