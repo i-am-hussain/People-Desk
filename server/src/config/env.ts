@@ -19,7 +19,13 @@ const envSchema = z.object({
   MAX_UPLOAD_MB: z.coerce.number().min(1).max(50).default(5),
 });
 
-const parsed = envSchema.safeParse(process.env);
+// Shells sometimes export PORT=0 (for example in test runners). Treat it as "unset" so .env wins.
+const rawEnv: NodeJS.ProcessEnv = { ...process.env };
+if (rawEnv.PORT !== undefined && ["", "0"].includes(rawEnv.PORT.trim())) {
+  delete rawEnv.PORT;
+}
+
+const parsed = envSchema.safeParse(rawEnv);
 
 if (!parsed.success) {
   const details = parsed.error.issues.map((issue) => `- ${issue.path.join('.')}: ${issue.message}`).join('\n');
