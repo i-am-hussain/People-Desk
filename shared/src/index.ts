@@ -356,20 +356,20 @@ export const leaveListQuerySchema = z.object({
 /* Performance reviews                                                 */
 /* ------------------------------------------------------------------ */
 
-export const reviewCycleSchema = z
-  .object({
-    name: z.string().trim().min(3, 'Name must be at least 3 characters').max(100),
-    description: optionalText(500),
-    startDate: dateOnlySchema,
-    endDate: dateOnlySchema,
-    status: z.enum(REVIEW_CYCLE_STATUSES).default('draft'),
-  })
-  .refine((data) => data.endDate >= data.startDate, {
-    message: 'End date must be on or after the start date',
-    path: ['endDate'],
-  });
+const reviewCycleFields = z.object({
+  name: z.string().trim().min(3, 'Name must be at least 3 characters').max(100),
+  description: optionalText(500),
+  startDate: dateOnlySchema,
+  endDate: dateOnlySchema,
+  status: z.enum(REVIEW_CYCLE_STATUSES).default('draft'),
+});
 
-export const updateReviewCycleSchema = reviewCycleSchema.partial();
+export const reviewCycleSchema = reviewCycleFields.refine((data) => data.endDate >= data.startDate, {
+  message: 'End date must be on or after the start date',
+  path: ['endDate'],
+});
+
+export const updateReviewCycleSchema = reviewCycleFields.partial();
 
 export const reviewGoalSchema = z.object({
   title: z.string().trim().min(1, 'Goal title is required').max(150),
@@ -415,21 +415,22 @@ export const deductionSchema = z.object({
   amount: moneySchema,
 });
 
-const payrollBaseSchema = z
-  .object({
-    employee: objectIdSchema,
-    periodStart: dateOnlySchema,
-    periodEnd: dateOnlySchema,
-    payDate: dateOnlySchema,
-    grossPay: moneySchema,
-    deductions: z.array(deductionSchema).max(30, 'At most 30 deductions').default([]),
-    currency: z
-      .string()
-      .trim()
-      .toUpperCase()
-      .regex(/^[A-Z]{3}$/, 'Use a 3-letter currency code, for example USD'),
-    notes: optionalText(500),
-  })
+const payrollFields = z.object({
+  employee: objectIdSchema,
+  periodStart: dateOnlySchema,
+  periodEnd: dateOnlySchema,
+  payDate: dateOnlySchema,
+  grossPay: moneySchema,
+  deductions: z.array(deductionSchema).max(30, 'At most 30 deductions').default([]),
+  currency: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .pipe(z.string().regex(/^[A-Z]{3}$/, 'Use a 3-letter currency code, for example USD')),
+  notes: optionalText(500),
+});
+
+export const createPayrollSchema = payrollFields
   .refine((data) => data.periodEnd >= data.periodStart, {
     message: 'Period end must be on or after the period start',
     path: ['periodEnd'],
@@ -442,8 +443,8 @@ const payrollBaseSchema = z
     { message: 'Deductions cannot exceed gross pay', path: ['deductions'] },
   );
 
-export const createPayrollSchema = payrollBaseSchema;
-export const updatePayrollSchema = payrollBaseSchema.partial();
+// Partial updates skip cross-field checks; the server re-validates totals and dates on merge.
+export const updatePayrollSchema = payrollFields.partial();
 
 export const payrollListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
