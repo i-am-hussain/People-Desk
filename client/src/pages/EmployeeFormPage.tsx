@@ -7,9 +7,8 @@ import {
   type CreateEmployeeInput,
 } from "@ems/shared";
 import { apiGet, apiPatch, apiPost, errorMessage } from "../lib/api";
-import { fmt as _noop } from "../lib/helpers";
 import { titleCase } from "../lib/cn";
-import { mergeErrors, optionalValue, zodFieldErrors } from "../lib/validation";
+import { mergeErrors, zodFieldErrors } from "../lib/validation";
 import { useApiData } from "../hooks/useApiData";
 import { useToast } from "../context/ToastContext";
 import {
@@ -446,4 +445,3 @@ export default function EmployeeFormPage() {
   );
 }
 
-export { optionalValue as _optionalValue, _noop };
