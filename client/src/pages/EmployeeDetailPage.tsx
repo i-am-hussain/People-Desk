@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   Archive,
   ArchiveRestore,
@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { apiGet, apiPost, errorMessage } from "../lib/api";
-import { fmtDateOnly } from "../lib/format";
+import { formatDate } from "../lib/cn";
 import { useApiData } from "../hooks/useApiData";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -43,7 +43,6 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
 
 export default function EmployeeDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { user } = useAuth();
   const toast = useToast();
   const canManage = user?.role === "admin" || user?.role === "hr";
@@ -207,7 +206,7 @@ export default function EmployeeDetailPage() {
               value={
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarDays className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                  {fmtDateOnly(employee.hireDate)}
+                  {formatDate(employee.hireDate)}
                 </span>
               }
             />
@@ -253,7 +252,7 @@ export default function EmployeeDetailPage() {
         <Card className="p-5">
           <SectionTitle title="Personal details" description="Private — visible to authorised roles only" />
           <dl className="divide-y divide-slate-100">
-            <InfoRow label="Date of birth" value={fmtDateOnly(employee.dateOfBirth)} />
+            <InfoRow label="Date of birth" value={formatDate(employee.dateOfBirth)} />
           </dl>
           <h3 className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
             <UserIcon className="h-4 w-4 text-slate-400" aria-hidden="true" /> Emergency contact
@@ -293,8 +292,8 @@ export default function EmployeeDetailPage() {
             </p>
           )}
           <dl className="mt-4 divide-y divide-slate-100">
-            <InfoRow label="Record created" value={fmtDateOnly(employee.createdAt)} />
-            <InfoRow label="Last updated" value={fmtDateOnly(employee.updatedAt)} />
+            <InfoRow label="Record created" value={formatDate(employee.createdAt)} />
+            <InfoRow label="Last updated" value={formatDate(employee.updatedAt)} />
           </dl>
         </Card>
       </div>
@@ -332,4 +331,3 @@ export default function EmployeeDetailPage() {
   );
 }
 
-export { todayInputValue as _unusedNavigate };
