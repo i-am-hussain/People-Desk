@@ -2,6 +2,10 @@
   "name": "manage-employees-system",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "Employee management system (MERN + Tailwind CSS)",
   "workspaces": [
     "shared",
@@ -11,18 +15,16 @@
   "scripts": {
     "dev": "npm run build -w @ems/shared && concurrently -n server,client -c blue,green \"npm run dev -w @ems/server\" \"npm run dev -w @ems/client\"",
     "dev:db": "npm run local-db -w @ems/server",
-    "build": "npm run build -w @ems/shared && npm run build -w @ems/server && npm run build -w @ems/client",
+    "build": "npm run build -w @ems/shared && npm run build -w @ems/server && npm run build -w @ems/client && npm run typecheck:vercel",
     "start": "npm run start -w @ems/server",
     "preview:client": "npm run preview -w @ems/client",
     "seed": "npm run build -w @ems/shared && npm run seed -w @ems/server",
     "create-admin": "npm run build -w @ems/shared && npm run create-admin -w @ems/server --",
     "test": "npm run build -w @ems/shared && npm run test -w @ems/server",
-    "typecheck": "npm run build -w @ems/shared && npm run typecheck -w @ems/server && npm run typecheck -w @ems/client"
+    "typecheck": "npm run build -w @ems/shared && npm run typecheck -w @ems/server && npm run typecheck -w @ems/client && npm run typecheck:vercel",
+    "typecheck:vercel": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

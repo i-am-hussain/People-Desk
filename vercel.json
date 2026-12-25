@@ -1,0 +1,9 @@
+{
+  "framework": "express",
+  "buildCommand": "npm run build",
+  "functions": {
+    "src/index.ts": {
+      "includeFiles": "client/dist/**"
+    }
+  }
+}

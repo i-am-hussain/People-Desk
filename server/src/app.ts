@@ -3,6 +3,8 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import mongoose from "mongoose";
+import path from "node:path";
+import { connectDb } from "./config/db.js";
 import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
 import authRouter from "./routes/auth.js";
@@ -20,7 +22,7 @@ import announcementsRouter from "./routes/announcements.js";
 import auditLogsRouter from "./routes/auditLogs.js";
 import dashboardRouter from "./routes/dashboard.js";
 
-export function createApp() {
+export function createApp(options: { clientDist?: string; connectDatabase?: boolean } = {}) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -41,6 +43,22 @@ export function createApp() {
   );
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
+
+  if (options.connectDatabase) {
+    let databaseConnection: Promise<void> | null = null;
+    app.use(async (_req, _res, next) => {
+      try {
+        databaseConnection ??= connectDb().catch((error: unknown) => {
+          databaseConnection = null;
+          throw error;
+        });
+        await databaseConnection;
+        next();
+      } catch (error) {
+        next(error);
+      }
+    });
+  }
 
   app.get("/api/health", (_req, res) => {
     res.json({
@@ -67,6 +85,15 @@ export function createApp() {
   app.use("/api/announcements", announcementsRouter);
   app.use("/api/audit-logs", auditLogsRouter);
   app.use("/api/dashboard", dashboardRouter);
+
+  if (options.clientDist) {
+    app.use(express.static(options.clientDist, { index: false, maxAge: "1h" }));
+    app.get(/^\/(?!api(?:\/|$)).*/, (_req, res, next) => {
+      res.sendFile(path.join(options.clientDist!, "index.html"), (error) => {
+        if (error) next(error);
+      });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

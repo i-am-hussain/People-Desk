@@ -14,9 +14,9 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(16, 'JWT_SECRET must contain at least 16 characters'),
   JWT_EXPIRES_IN: z.string().trim().default('8h'),
   CLIENT_ORIGIN: z.string().trim().default('http://localhost:5173,http://127.0.0.1:5173'),
-  COOKIE_SECURE: z.enum(['true', 'false']).default('false'),
+  COOKIE_SECURE: z.enum(['true', 'false']).default(process.env.VERCEL === '1' ? 'true' : 'false'),
   UPLOAD_DIR: z.string().trim().default('uploads'),
-  MAX_UPLOAD_MB: z.coerce.number().min(1).max(50).default(5),
+  MAX_UPLOAD_MB: z.coerce.number().min(1).max(10).default(process.env.VERCEL === '1' ? 3 : 5),
 });
 
 // Shells sometimes export PORT=0 (for example in test runners). Treat it as "unset" so .env wins.

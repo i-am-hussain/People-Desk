@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { Types } from "mongoose";
+import { randomUUID } from "node:crypto";
 import type { z } from "zod";
 import {
   documentListQuerySchema,
@@ -140,9 +141,10 @@ router.post("/", requireRole("admin", "hr"), uploadDocumentFile, normalizeDocume
       file: req.file
         ? {
             originalName: req.file.originalname,
-            storedName: req.file.filename,
+            storedName: randomUUID(),
             mimeType: req.file.mimetype,
             size: req.file.size,
+            data: req.file.buffer,
           }
         : null,
       uploadedBy: user.id,
@@ -174,15 +176,21 @@ router.get("/:id/download", async (req, res) => {
   const id = paramOf(req, "id");
   if (!Types.ObjectId.isValid(id)) throw notFound("Document");
 
-  const document = await DocumentModel.findById(id).lean();
+  const document = await DocumentModel.findById(id).select("+file.data");
   if (!document) throw notFound("Document");
   if (!canAccessDocument(user, document)) throw forbidden("You do not have access to this document.");
   if (!document.file?.storedName) throw notFound("Attached file");
 
+  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (document.file.data) {
+    res.type(document.file.mimeType);
+    res.attachment(document.file.originalName).send(document.file.data);
+    return;
+  }
+
   const filePath = resolveStoredFile(document.file.storedName);
   if (!filePath) throw notFound("Attached file");
-
-  res.setHeader("Cache-Control", "private, no-store");
   res.download(filePath, document.file.originalName);
 });
 

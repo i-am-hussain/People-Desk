@@ -7,6 +7,7 @@ const storedFileSchema = new Schema(
     storedName: { type: String, required: true },
     mimeType: { type: String, required: true },
     size: { type: Number, required: true },
+    data: { type: Buffer, required: true, select: false },
   },
   { _id: false },
 );

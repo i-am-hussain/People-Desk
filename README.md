@@ -89,9 +89,9 @@ Each role gets a dashboard built from real stored records:
 
 ### Documents
 
-- Admin/HR manage document metadata and can attach a file (PDF, image, Word, Excel, text; size limit set by `MAX_UPLOAD_MB`).
+- Admin/HR manage document metadata and can attach a PDF, DOCX, PNG or JPEG file (size limit set by `MAX_UPLOAD_MB`).
 - Each document has an audience (roles) and, optionally, an owner (employee). The owner and the allowed roles can see and download it.
-- Files are stored on local disk under `UPLOAD_DIR` with generated names; deleting a document removes its file.
+- New file attachments are stored in MongoDB with their document records, so they survive server restarts and serverless instances.
 
 ### Announcements
 
@@ -212,7 +212,19 @@ The default client setup uses the Vite dev proxy (`/api` → `http://127.0.0.1:5
 
 ```
 VITE_API_BASE_URL=https://your-api.example.com/api
+VITE_MAX_UPLOAD_MB=5
 ```
+
+### Deploy to Vercel
+
+The root `vercel.json` deploys the Express API and the built Vite client together on one origin. Set these variables in the Vercel project settings for Preview and Production:
+
+- `MONGODB_URI`: a MongoDB connection string reachable from Vercel.
+- `JWT_SECRET`: a random secret at least 16 characters long.
+- `COOKIE_SECURE=true` for HTTPS sessions.
+- `VITE_API_BASE_URL=/api` and `VITE_MAX_UPLOAD_MB=3` for the client build. The server uses a 3 MB upload limit on Vercel by default.
+
+Then deploy with `vercel --prod`. The first administrator must already exist in the configured database or be created with `npm run create-admin` while targeting that same database. Do not run the demo seed script against production data.
 
 ### 4. Create the first administrator
 
@@ -296,8 +308,8 @@ The Employee demo account has an upcoming approved annual leave request, a pendi
 | `JWT_EXPIRES_IN` | no | `8h` | Session lifetime (for example `30m`, `8h`, `7d`) |
 | `CLIENT_ORIGIN` | no | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed browser origins (cookies enabled) |
 | `COOKIE_SECURE` | no | `false` | `true` sets the `Secure` cookie flag (needs HTTPS) |
-| `UPLOAD_DIR` | no | `uploads` | Folder for uploaded document files, relative to `server/` or absolute |
-| `MAX_UPLOAD_MB` | no | `5` | Maximum upload size in megabytes (1–50) |
+| `UPLOAD_DIR` | no | `uploads` | Location used to read or remove older files created by the former disk based storage |
+| `MAX_UPLOAD_MB` | no | `5` locally, `3` on Vercel | Maximum upload size in megabytes (1–10) |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | no | — | Optional inputs for `npm run create-admin` |
 | `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | no | demo admin | Optional overrides for the seeded administrator |
 | `LOCAL_DB_PORT` | no | `27017` | Port used by `npm run dev:db` |
@@ -306,7 +318,8 @@ The Employee demo account has an upcoming approved annual leave request, a pendi
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `VITE_API_BASE_URL` | no | `/api` | API base URL. Keep `/api` for the Vite dev proxy; set a full URL for separate deployments |
+| `VITE_API_BASE_URL` | no | `/api` | API base URL. Keep `/api` for the Vite dev proxy and same-origin Vercel deploys; set a full URL for separate deployments |
+| `VITE_MAX_UPLOAD_MB` | no | `5` locally, `3` on Vercel | Client-side attachment size limit; keep it in sync with `MAX_UPLOAD_MB` |
 
 Cookies are sent with credentials on every request. If the client and API run on different sites in production, both `CLIENT_ORIGIN` and `COOKIE_SECURE` must match your HTTPS setup.
 
@@ -481,7 +494,7 @@ Dates such as hire date and leave dates are stored as day strings (`YYYY-MM-DD`)
   - Managers can access only their direct reports for employee profiles, leave decisions, attendance lists and reviews.
   - Review drafts are hidden from the reviewed employee until submission.
   - Nobody can approve their own leave.
-- Uploads check MIME type and extension against an allow list, enforce `MAX_UPLOAD_MB`, and store files under generated names so original file names cannot escape the upload folder.
+- Uploads check the MIME type and extension against an allow list and enforce `MAX_UPLOAD_MB`. New file data is stored in MongoDB, while original names are only used in safe attachment responses.
 - Login failures return the same error for unknown email and wrong password.
 - Disabling an account or changing a password invalidates existing sessions immediately.
 
@@ -517,7 +530,7 @@ The suite ends with **47 passing tests** across the four files.
 - **Payroll is recordkeeping only.** Net pay is gross pay minus itemised deductions. No income tax, social contributions, overtime or statutory rules are calculated.
 - **Leave uses calendar days.** Weekends and public holidays are counted; there is no working-day calendar and no leave balance enforcement (balances are shown as approved days this year, not as entitlements).
 - **One attendance record per employee per day.** Multiple shifts per day are not supported. Incomplete records (no clock-out) are flagged for follow-up.
-- **Documents are stored on the local disk** of the API server (`server/uploads` by default). For multi-instance or serverless deployments, replace the storage layer with object storage.
+- **Document attachment bytes are stored in MongoDB** along with their metadata. Include the MongoDB database in backups; older disk based attachments still need their original `UPLOAD_DIR` files.
 - **Archive behaviour:** archiving sets the employee to `terminated` and deactivates the linked login account. Restoring reactivates the employee record but does not automatically reactivate the login; an administrator must enable the account again.
 - **Manager scope is direct reports only.** There is no recursive organisation hierarchy. Circular reporting lines are blocked, but deeper hierarchies are not displayed as a tree.
 - **Hard deletes** are available for departments, job titles, payroll records, documents and announcements (with guards where references exist). Employees and users are archived/deactivated instead of deleted, so history stays intact.
@@ -539,6 +552,6 @@ The suite ends with **47 passing tests** across the four files.
 | Signed in, but requests return `401` | Cookies are not reaching the API. Use `http://localhost:5173` or `http://127.0.0.1:5173` to match `CLIENT_ORIGIN`, and keep `VITE_API_BASE_URL=/api` in development. |
 | `SESSION_EXPIRED` right after sign-in | The client machine clock is wrong, or `JWT_EXPIRES_IN` is very short. |
 | Tests fail while downloading MongoDB | The first `npm test` needs network access to fetch the test binary into `server/.data/test-binaries`. |
-| Upload returns `413 FILE_TOO_LARGE` or `400 INVALID_FILE_TYPE` | The file exceeds `MAX_UPLOAD_MB` or is not an allowed type (PDF, images, Word, Excel, CSV or text). |
+| Upload returns `413 FILE_TOO_LARGE` or `400 INVALID_FILE_TYPE` | The file exceeds `MAX_UPLOAD_MB` or its extension and MIME type do not match an allowed PDF, DOCX, PNG or JPEG file. |
 | Client typecheck fails after editing shared code | Run `npm run build -w @ems/shared` first; root scripts do this for you. |
 | Port already in use | Change `PORT` in `server/.env`, and update the proxy target in `client/vite.config.ts` to match. |

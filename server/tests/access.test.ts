@@ -594,6 +594,18 @@ describe("Documents and announcements", () => {
     expect(wrongType.status).toBe(400);
     expect(wrongType.body.error.code).toBe("INVALID_FILE_TYPE");
 
+    const mismatchedExtension = await hr
+      .post("/api/documents")
+      .field("title", "Misleading file name")
+      .field("category", "other")
+      .field("allowedRoles", JSON.stringify(["admin"]))
+      .attach("file", Buffer.from("%PDF-1.4 test"), {
+        filename: "invoice.exe",
+        contentType: "application/pdf",
+      });
+    expect(mismatchedExtension.status).toBe(400);
+    expect(mismatchedExtension.body.error.code).toBe("INVALID_FILE_TYPE");
+
     // MAX_UPLOAD_MB is 1 in tests.
     const tooBig = await hr
       .post("/api/documents")
@@ -650,6 +662,7 @@ describe("Documents and announcements", () => {
     const download = await employee.get(`/api/documents/${allRolesDocId}/download`);
     expect(download.status).toBe(200);
     expect(download.headers["content-disposition"]).toMatch(/handbook\.pdf/);
+    expect(download.body.toString()).toBe("%PDF-1.4 demo file content");
 
     // Erin is not the owner and not a manager: she cannot see the manager briefing.
     const erinList = await employee2.get("/api/documents");

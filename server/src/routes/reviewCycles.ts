@@ -120,7 +120,7 @@ router.patch(
     const updated = await ReviewCycle.findByIdAndUpdate(
       id,
       { $set: updates },
-      { new: true },
+      { returnDocument: "after" },
     ).lean();
     await recordAudit({
       actor: user,

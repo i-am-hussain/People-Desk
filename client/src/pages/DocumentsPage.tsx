@@ -37,6 +37,7 @@ import type { DocumentCategory, DocumentRecord, EmployeeOption } from "../types"
 
 const PAGE_SIZE = 8;
 const ACCEPTED_FILE_TYPES = ALLOWED_UPLOAD_MIME_TYPES as readonly string[];
+const MAX_UPLOAD_MB = Number(import.meta.env.VITE_MAX_UPLOAD_MB) || DEFAULT_MAX_UPLOAD_MB;
 
 function RoleCheckboxes({
   value,
@@ -127,8 +128,8 @@ function DocumentFormModal({
     if (!ACCEPTED_FILE_TYPES.includes(selected.type)) {
       return "Only PDF, DOCX, PNG and JPEG files are allowed.";
     }
-    if (selected.size > DEFAULT_MAX_UPLOAD_MB * 1024 * 1024) {
-      return `Files must be ${DEFAULT_MAX_UPLOAD_MB} MB or smaller.`;
+    if (selected.size > MAX_UPLOAD_MB * 1024 * 1024) {
+      return `Files must be ${MAX_UPLOAD_MB} MB or smaller.`;
     }
     return null;
   };
@@ -299,7 +300,7 @@ function DocumentFormModal({
               </p>
             ) : (
               <p className="mt-1.5 text-xs text-slate-500">
-                Optional. PDF, DOCX, PNG or JPEG, up to {DEFAULT_MAX_UPLOAD_MB} MB. Metadata-only records are allowed.
+                Optional. PDF, DOCX, PNG or JPEG, up to {MAX_UPLOAD_MB} MB. Metadata-only records are allowed.
               </p>
             )}
           </div>

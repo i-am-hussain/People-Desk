@@ -10,26 +10,22 @@ export function ensureUploadDir(): void {
   fs.mkdirSync(env.uploadDir, { recursive: true });
 }
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    try {
-      ensureUploadDir();
-      cb(null, env.uploadDir);
-    } catch (error) {
-      cb(error as Error, env.uploadDir);
-    }
-  },
-  filename: (_req, file, cb) => {
-    const extension = path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '').slice(0, 10);
-    cb(null, `${Date.now()}-${crypto.randomUUID()}${extension}`);
-  },
-});
-
 export const uploadDocumentFile = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: env.maxUploadBytes, files: 1 },
   fileFilter: (_req, file, cb) => {
-    if (!(ALLOWED_UPLOAD_MIME_TYPES as readonly string[]).includes(file.mimetype)) {
+    const allowedExtensions: Record<string, string> = {
+      '.pdf': 'application/pdf',
+      '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+    };
+    const expectedMimeType = allowedExtensions[path.extname(file.originalname).toLowerCase()];
+    if (
+      !(ALLOWED_UPLOAD_MIME_TYPES as readonly string[]).includes(file.mimetype) ||
+      expectedMimeType !== file.mimetype
+    ) {
       cb(new ApiError(400, 'INVALID_FILE_TYPE', 'Only PDF, DOCX, PNG and JPEG files are allowed.'));
       return;
     }

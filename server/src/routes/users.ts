@@ -168,7 +168,7 @@ router.patch('/:id', requireRole('admin'), validate(updateUserSchema), async (re
   const updateDoc: Record<string, unknown> = { $set: updates };
   if (deactivating) updateDoc.$inc = { tokenVersion: 1 };
 
-  const updated = await User.findByIdAndUpdate(id, updateDoc, { new: true, runValidators: true })
+  const updated = await User.findByIdAndUpdate(id, updateDoc, { returnDocument: "after", runValidators: true })
     .populate('employee', EMPLOYEE_PUBLIC_FIELDS)
     .lean();
 
