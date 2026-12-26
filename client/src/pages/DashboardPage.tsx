@@ -195,6 +195,21 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
             }
           />
           <AttendanceBreakdown counts={att} />
+          {data.todayAttendanceRecords && data.todayAttendanceRecords.length > 0 ? (
+            <ul className="mt-4 divide-y divide-slate-100">
+              {data.todayAttendanceRecords.map((record) => (
+                <li key={record.id} className="flex items-center justify-between py-2 text-sm">
+                  <span className="font-medium text-slate-700">{record.employee.fullName ?? "Employee"}</span>
+                  <span className="text-slate-500">
+                    {formatTime(record.clockIn)}
+                    {record.minutesLate && record.minutesLate > 0 ? (
+                      <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m late</span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Card>
 
         <Card className="p-5">
@@ -323,6 +338,21 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
         <Card className="p-5">
           <SectionTitle title="Team attendance today" description={formatDate(att.date)} />
           <AttendanceBreakdown counts={att} />
+          {data.todayAttendanceRecords && data.todayAttendanceRecords.length > 0 ? (
+            <ul className="mt-4 divide-y divide-slate-100">
+              {data.todayAttendanceRecords.map((record) => (
+                <li key={record.id} className="flex items-center justify-between py-2 text-sm">
+                  <span className="font-medium text-slate-700">{record.employee.fullName ?? "Employee"}</span>
+                  <span className="text-slate-500">
+                    {formatTime(record.clockIn)}
+                    {record.minutesLate && record.minutesLate > 0 ? (
+                      <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m late</span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Card>
       </div>
 
@@ -435,7 +465,12 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-slate-500">Clock in</span>
-                <span className="font-medium text-slate-800">{formatTime(today.clockIn)}</span>
+                <span className="font-medium text-slate-800">
+                  {formatTime(today.clockIn)}
+                  {today.minutesLate && today.minutesLate > 0 ? (
+                    <span className="ml-2 text-xs font-medium text-rose-600">+{today.minutesLate}m late</span>
+                  ) : null}
+                </span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-slate-500">Clock out</span>
