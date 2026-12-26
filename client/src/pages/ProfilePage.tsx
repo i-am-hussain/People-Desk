@@ -99,20 +99,20 @@ function AccountCard() {
             />
           </Field>
         </div>
-        <dl className="grid grid-cols-1 gap-3 rounded-lg bg-slate-50 p-4 text-sm sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 rounded-lg bg-slate-50 dark:bg-slate-900 p-4 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-xs text-slate-500">Role</dt>
-            <dd className="mt-0.5 font-medium text-slate-800">{roleLabel(user.role)}</dd>
+            <dt className="text-xs text-slate-500 dark:text-slate-400">Role</dt>
+            <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-200">{roleLabel(user.role)}</dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Account status</dt>
+            <dt className="text-xs text-slate-500 dark:text-slate-400">Account status</dt>
             <dd className="mt-0.5">
               <Badge color={user.isActive ? "green" : "slate"}>{user.isActive ? "Active" : "Inactive"}</Badge>
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Last sign-in</dt>
-            <dd className="mt-0.5 font-medium text-slate-800">{formatDateTime(user.lastLoginAt)}</dd>
+            <dt className="text-xs text-slate-500 dark:text-slate-400">Last sign-in</dt>
+            <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-200">{formatDateTime(user.lastLoginAt)}</dd>
           </div>
         </dl>
         <div className="flex justify-end">
@@ -291,40 +291,40 @@ function EmployeeProfileCard({ employeeId }: { employeeId: string }) {
         <ErrorState message={error.message} onRetry={reload} />
       ) : employee ? (
         <div className="space-y-6">
-          <dl className="grid grid-cols-1 gap-4 rounded-lg bg-slate-50 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-4 rounded-lg bg-slate-50 dark:bg-slate-900 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <dt className="text-xs text-slate-500">Employee ID</dt>
-              <dd className="mt-0.5 font-mono font-medium text-slate-900">{employee.employeeId}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Employee ID</dt>
+              <dd className="mt-0.5 font-mono font-medium text-slate-900 dark:text-slate-100">{employee.employeeId}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Department</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">{employee.department?.name ?? "—"}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Department</dt>
+              <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">{employee.department?.name ?? "—"}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Job title</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">{employee.jobTitle?.title ?? "—"}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Job title</dt>
+              <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">{employee.jobTitle?.title ?? "—"}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Manager</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">{employee.manager?.fullName ?? "No manager assigned"}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Manager</dt>
+              <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">{employee.manager?.fullName ?? "No manager assigned"}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Employment status</dt>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Employment status</dt>
               <dd className="mt-0.5">
                 <StatusBadge status={employee.employmentStatus} />
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Start date</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">{formatDate(employee.hireDate)}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Start date</dt>
+              <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">{formatDate(employee.hireDate)}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Work email</dt>
-              <dd className="mt-0.5 font-medium break-all text-slate-900">{employee.email}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Work email</dt>
+              <dd className="mt-0.5 font-medium break-all text-slate-900 dark:text-slate-100">{employee.email}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">Date of birth</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">{formatDate(employee.dateOfBirth)}</dd>
+              <dt className="text-xs text-slate-500 dark:text-slate-400">Date of birth</dt>
+              <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">{formatDate(employee.dateOfBirth)}</dd>
             </div>
           </dl>
 
@@ -356,8 +356,8 @@ function EmployeeProfileCard({ employeeId }: { employeeId: string }) {
               </Field>
             </div>
             <div>
-              <h3 className="mb-1 text-sm font-semibold text-slate-800">Emergency contact</h3>
-              <p className="mb-3 text-xs text-slate-500">
+              <h3 className="mb-1 text-sm font-semibold text-slate-800 dark:text-slate-200">Emergency contact</h3>
+              <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
                 Provide both name and phone to save an emergency contact. Leave both empty to keep the current one.
               </p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -421,8 +421,8 @@ export default function ProfilePage() {
         <div className="flex flex-wrap items-center gap-4">
           <Avatar name={user.name} className="h-14 w-14 text-base" />
           <div className="min-w-0">
-            <h2 className="text-xl font-bold tracking-tight text-slate-900">{user.name}</h2>
-            <p className="text-sm text-slate-500">{user.email}</p>
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{user.name}</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <Badge color="brand">

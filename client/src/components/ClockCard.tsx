@@ -40,7 +40,7 @@ export function ClockCard({ onChanged }: { onChanged?: () => void }) {
     return (
       <Card className="p-5">
         <SectionTitle title="Today's attendance" />
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Your account is not linked to an employee record, so clock-in is not available. Ask an administrator to link
           your account on the Users &amp; Roles page.
         </p>
@@ -70,41 +70,41 @@ export function ClockCard({ onChanged }: { onChanged?: () => void }) {
       <SectionTitle
         title="Today's attendance"
         description={formatDate(today)}
-        action={<Clock className="h-5 w-5 text-slate-400" aria-hidden="true" />}
+        action={<Clock className="h-5 w-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />}
       />
       {loading && !todayRecord ? (
-        <p className="text-sm text-slate-500">Checking today's record…</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Checking today's record…</p>
       ) : error ? (
-        <p className="text-sm text-rose-600">{error.message}</p>
+        <p className="text-sm text-rose-600 dark:text-rose-400">{error.message}</p>
       ) : todayRecord ? (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-500">Status</span>
+            <span className="text-slate-500 dark:text-slate-400">Status</span>
             <StatusBadge status={todayRecord.status} />
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-500">Clock in</span>
-            <span className="font-medium text-slate-800">{formatTime(todayRecord.clockIn)}</span>
+            <span className="text-slate-500 dark:text-slate-400">Clock in</span>
+            <span className="font-medium text-slate-800 dark:text-slate-200">{formatTime(todayRecord.clockIn)}</span>
           </div>
           {todayRecord.minutesLate && todayRecord.minutesLate > 0 ? (
             <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-500">Late by</span>
-              <span className="font-medium text-rose-600">{todayRecord.minutesLate} min</span>
+              <span className="text-slate-500 dark:text-slate-400">Late by</span>
+              <span className="font-medium text-rose-600 dark:text-rose-400">{todayRecord.minutesLate} min</span>
             </div>
           ) : null}
           <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-500">Clock out</span>
-            <span className="font-medium text-slate-800">{formatTime(todayRecord.clockOut)}</span>
+            <span className="text-slate-500 dark:text-slate-400">Clock out</span>
+            <span className="font-medium text-slate-800 dark:text-slate-200">{formatTime(todayRecord.clockOut)}</span>
           </div>
           {todayRecord.isIncomplete ? <Badge color="amber">Incomplete — missing clock-out</Badge> : null}
         </div>
       ) : (
-        <p className="text-sm text-slate-500">You have not clocked in today yet.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">You have not clocked in today yet.</p>
       )}
 
       <div className="mt-4">
         {isDone ? (
-          <p className="text-sm text-emerald-700">Your day is complete. See you tomorrow.</p>
+          <p className="text-sm text-emerald-700 dark:text-emerald-300">Your day is complete. See you tomorrow.</p>
         ) : isOpen ? (
           <Button onClick={() => clock("out")} loading={busy} variant="secondary" icon={LogOut} className="w-full">
             Clock out

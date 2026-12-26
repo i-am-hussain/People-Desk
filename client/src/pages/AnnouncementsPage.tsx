@@ -170,17 +170,17 @@ function AnnouncementFormModal({
         </Field>
         <fieldset>
           <legend className="label-base">
-            Audience roles <span className="text-rose-600">*</span>
+            Audience roles <span className="text-rose-600 dark:text-rose-400">*</span>
           </legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {ROLES.map((role) => (
               <label
                 key={role}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                  className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                   checked={roles.includes(role)}
                   onChange={() => toggleRole(role)}
                 />
@@ -189,7 +189,7 @@ function AnnouncementFormModal({
             ))}
           </div>
           {errors.audienceRoles ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.audienceRoles}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{errors.audienceRoles}</p>
           ) : null}
         </fieldset>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -223,19 +223,19 @@ function AnnouncementFormModal({
           </Field>
         </div>
         <div className="flex flex-wrap gap-6">
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
               checked={pinned}
               onChange={(event) => setPinned(event.target.checked)}
             />
             Pin to the top
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
               checked={isActive}
               onChange={(event) => setIsActive(event.target.checked)}
             />
@@ -361,11 +361,11 @@ export default function AnnouncementsPage() {
                         ))}
                         {canManage ? <Badge color={status.color}>{status.label}</Badge> : null}
                       </div>
-                      <h2 className="mt-2 text-lg font-semibold text-slate-900">{announcement.title}</h2>
-                      <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate-600">
+                      <h2 className="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-100">{announcement.title}</h2>
+                      <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate-600 dark:text-slate-400">
                         {announcement.body}
                       </p>
-                      <p className="mt-3 text-xs text-slate-400">
+                      <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
                         {announcement.author?.name ?? "People team"} · Published {formatDateTime(announcement.publishAt)}
                         {announcement.expiresAt ? ` · Expires ${formatDate(announcement.expiresAt)}` : ""}
                       </p>
@@ -375,7 +375,7 @@ export default function AnnouncementsPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(announcement)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                           aria-label={`Edit ${announcement.title}`}
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
@@ -383,7 +383,7 @@ export default function AnnouncementsPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(announcement)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30"
                           aria-label={`Delete ${announcement.title}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete

@@ -229,18 +229,18 @@ function UserFormModal({
           </Field>
         </div>
         {editing ? (
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
               checked={form.isActive}
               onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
             />
             Account is active (can sign in)
           </label>
         ) : null}
-        <div className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
-          <strong className="text-slate-600">Role summary:</strong> Administrators manage users and roles. HR manages
+        <div className="rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
+          <strong className="text-slate-600 dark:text-slate-400">Role summary:</strong> Administrators manage users and roles. HR manages
           people records, leave, attendance and payroll. Managers view their direct reports, approve their leave and
           write reviews. Employees use self-service for their own profile, attendance, leave and documents.
         </div>
@@ -345,7 +345,7 @@ function ResetPasswordModal({
             required
           />
         </Field>
-        <p className="rounded-lg bg-amber-50 px-3 py-2.5 text-xs text-amber-800">
+        <p className="rounded-lg bg-amber-50 dark:bg-amber-900/30 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-300">
           Resetting the password signs this user out of all active sessions.
         </p>
       </form>
@@ -458,13 +458,13 @@ export default function UsersPage() {
       </div>
 
       <Card>
-        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 dark:border-slate-700 p-4">
           <div className="relative min-w-48 flex-1">
             <label htmlFor="userSearch" className="sr-only">
               Search users
             </label>
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
               aria-hidden="true"
             />
             <Input
@@ -556,20 +556,20 @@ export default function UsersPage() {
                     <th scope="col" className="table-th text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {data.items.map((account) => {
                     const isSelf = account.id === currentUser?.id;
                     return (
-                      <tr key={account.id} className="hover:bg-slate-50/70">
+                      <tr key={account.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                         <td className="table-td">
                           <div className="flex items-center gap-3">
                             <Avatar name={account.name} />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-slate-900">
+                              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                                 {account.name}
-                                {isSelf ? <span className="ml-1.5 text-xs font-normal text-slate-400">(you)</span> : null}
+                                {isSelf ? <span className="ml-1.5 text-xs font-normal text-slate-400 dark:text-slate-500">(you)</span> : null}
                               </p>
-                              <p className="truncate text-xs text-slate-500">{account.email}</p>
+                              <p className="truncate text-xs text-slate-500 dark:text-slate-400">{account.email}</p>
                             </div>
                           </div>
                         </td>
@@ -579,11 +579,11 @@ export default function UsersPage() {
                         <td className="table-td hidden md:table-cell">
                           {account.employee?.fullName ? (
                             <div>
-                              <p className="text-sm text-slate-800">{account.employee.fullName}</p>
-                              <p className="text-xs text-slate-500">{account.employee.employeeId ?? ""}</p>
+                              <p className="text-sm text-slate-800 dark:text-slate-200">{account.employee.fullName}</p>
+                              <p className="text-xs text-slate-500 dark:text-slate-400">{account.employee.employeeId ?? ""}</p>
                             </div>
                           ) : (
-                            <span className="text-xs text-slate-400">Not linked</span>
+                            <span className="text-xs text-slate-400 dark:text-slate-500">Not linked</span>
                           )}
                         </td>
                         <td className="table-td">
@@ -602,7 +602,7 @@ export default function UsersPage() {
                                 setEditing(account);
                                 setFormOpen(true);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                               aria-label={`Edit ${account.name}`}
                             >
                               <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
@@ -610,7 +610,7 @@ export default function UsersPage() {
                             <button
                               type="button"
                               onClick={() => setResetTarget(account)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                               aria-label={`Reset password for ${account.name}`}
                             >
                               <KeyRound className="h-3.5 w-3.5" aria-hidden="true" /> Reset
@@ -621,7 +621,7 @@ export default function UsersPage() {
                                 onClick={() => setToggleTarget(account)}
                                 disabled={isSelf}
                                 title={isSelf ? "You cannot deactivate your own account" : "Deactivate account"}
-                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30 disabled:cursor-not-allowed disabled:text-slate-300 dark:disabled:text-slate-600"
                                 aria-label={`Deactivate ${account.name}`}
                               >
                                 <UserX className="h-3.5 w-3.5" aria-hidden="true" /> Deactivate
@@ -630,7 +630,7 @@ export default function UsersPage() {
                               <button
                                 type="button"
                                 onClick={() => setToggleTarget(account)}
-                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                                 aria-label={`Reactivate ${account.name}`}
                               >
                                 <UserCheck className="h-3.5 w-3.5" aria-hidden="true" /> Reactivate

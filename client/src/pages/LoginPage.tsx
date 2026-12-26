@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, Moon, Sun } from "lucide-react";
 import { loginSchema } from "@ems/shared";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import { errorMessage, ApiError } from "../lib/api";
 import { Alert, Button, Field, Input } from "../components/ui";
 
@@ -36,6 +37,7 @@ const DEMO_ACCOUNTS = [
 export default function LoginPage() {
   const { user, loading, login, sessionMessage, clearSessionMessage } =
     useAuth();
+  const { resolved: resolvedTheme, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -98,15 +100,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
+    <div className="grid min-h-screen bg-slate-50 dark:bg-slate-900 lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-500 p-10 text-white lg:flex">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-500 p-10 text-white dark:text-white lg:flex">
         <div
           className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-2xl"
           aria-hidden="true"
         />
         <div
-          className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-indigo-300/20 blur-3xl"
+          className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-indigo-300/20 dark:bg-indigo-900/30 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative flex items-center gap-3">
@@ -119,11 +121,11 @@ export default function LoginPage() {
           <h1 className="text-4xl leading-tight font-bold tracking-tight">
             Everything your people team needs, in one calm workspace.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-indigo-100">
+          <p className="mt-4 text-base leading-relaxed text-indigo-100 dark:text-indigo-300">
             Employee records, attendance, leave approvals, performance reviews
             and payroll recordkeeping — with role-based access for every team.
           </p>
-          <ul className="mt-8 space-y-2.5 text-sm text-indigo-50">
+          <ul className="mt-8 space-y-2.5 text-sm text-indigo-50 dark:text-indigo-200">
             <li className="flex items-center gap-2.5">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-white/80"
@@ -147,7 +149,7 @@ export default function LoginPage() {
             </li>
           </ul>
         </div>
-        <p className="relative text-xs text-indigo-200">
+        <p className="relative text-xs text-indigo-200 dark:text-indigo-400">
           Demo environment · All people and records are fictional.
         </p>
       </div>
@@ -155,21 +157,35 @@ export default function LoginPage() {
       {/* Form panel */}
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-md">
+          <div className="mb-4 flex justify-end">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              aria-label="Toggle dark mode"
+            >
+              {resolvedTheme === "dark" ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
           <div className="mb-8 lg:hidden">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 dark:bg-brand-600 text-sm font-bold text-white dark:text-white">
                 PD
               </span>
-              <span className="text-lg font-bold tracking-tight text-slate-900">
+              <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 PeopleDesk
               </span>
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Sign in to your account
           </h2>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
             Use your work email and password to continue.
           </p>
 
@@ -201,7 +217,7 @@ export default function LoginPage() {
             >
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                   aria-hidden="true"
                 />
                 <Input
@@ -230,7 +246,7 @@ export default function LoginPage() {
             >
               <div className="relative">
                 <Lock
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                   aria-hidden="true"
                 />
                 <Input
@@ -251,7 +267,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
-                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-400"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
                 >
@@ -274,11 +290,11 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <div className="mt-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
+            <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
               Demo accounts
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Select a role to fill the form. Each role sees a different
               workspace.
             </p>
@@ -288,18 +304,18 @@ export default function LoginPage() {
                   key={account.email}
                   type="button"
                   onClick={() => fillDemo(account)}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-left transition hover:border-brand-300 hover:bg-brand-50"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-left transition hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/30"
                 >
-                  <span className="block text-sm font-semibold text-slate-800">
+                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
                     {account.label}
                   </span>
-                  <span className="block text-[11px] leading-snug text-slate-500">
+                  <span className="block text-[11px] leading-snug text-slate-500 dark:text-slate-400">
                     {account.hint}
                   </span>
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[11px] text-slate-400">
+            <p className="mt-3 text-[11px] text-slate-400 dark:text-slate-500">
               Demo credentials come from the seed script. Change them before
               using real data.
             </p>

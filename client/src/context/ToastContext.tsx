@@ -19,15 +19,15 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const STYLES: Record<ToastType, string> = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  error: "border-rose-200 bg-rose-50 text-rose-900",
-  info: "border-slate-200 bg-white text-slate-800",
+  success: "border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-100",
+  error: "border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-900/30 text-rose-900 dark:text-rose-100",
+  info: "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200",
 };
 
 const ICONS: Record<ToastType, ReactNode> = {
-  success: <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />,
-  error: <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />,
-  info: <Info className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />,
+  success: <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />,
+  error: <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden="true" />,
+  info: <Info className="h-5 w-5 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {

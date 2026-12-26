@@ -35,8 +35,8 @@ import type { EmployeeDetail } from "../types";
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-      <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="text-sm font-medium break-words text-slate-900 sm:max-w-[60%] sm:text-right">{value}</dd>
+      <dt className="text-sm text-slate-500 dark:text-slate-400">{label}</dt>
+      <dd className="text-sm font-medium break-words text-slate-900 dark:text-slate-100 sm:max-w-[60%] sm:text-right">{value}</dd>
     </div>
   );
 }
@@ -79,7 +79,7 @@ export default function EmployeeDetailPage() {
     const forbidden = error.status === 403;
     return (
       <div>
-        <Link to="/employees" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
+        <Link to="/employees" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to employees
         </Link>
         <Card className="p-6">
@@ -105,7 +105,7 @@ export default function EmployeeDetailPage() {
     <div>
       <Link
         to="/employees"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to employees
       </Link>
@@ -116,14 +116,14 @@ export default function EmployeeDetailPage() {
             <Avatar name={employee.fullName} className="h-14 w-14 text-base" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">{employee.fullName}</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{employee.fullName}</h1>
                 <StatusBadge status={employee.employmentStatus} />
                 {employee.archivedAt ? <Badge color="slate">Archived</Badge> : null}
               </div>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {employee.jobTitle?.title ?? "No job title"} · {employee.department?.name ?? "No department"}
               </p>
-              <p className="mt-0.5 font-mono text-xs text-slate-500">{employee.employeeId}</p>
+              <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">{employee.employeeId}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -131,7 +131,7 @@ export default function EmployeeDetailPage() {
               <>
                 <Link
                   to={`/employees/${employee.id}/edit`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
                 >
                   <Pencil className="h-4 w-4" aria-hidden="true" /> Edit
                 </Link>
@@ -148,7 +148,7 @@ export default function EmployeeDetailPage() {
             ) : isSelf ? (
               <Link
                 to="/profile"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
               >
                 <Pencil className="h-4 w-4" aria-hidden="true" /> Edit my contact details
               </Link>
@@ -160,12 +160,12 @@ export default function EmployeeDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
           <SectionTitle title="Employment" />
-          <dl className="divide-y divide-slate-100">
+          <dl className="divide-y divide-slate-100 dark:divide-slate-800">
             <InfoRow
               label="Department"
               value={
                 <span className="inline-flex items-center gap-1.5">
-                  <Building2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <Building2 className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   {employee.department?.name ?? "—"}
                 </span>
               }
@@ -174,7 +174,7 @@ export default function EmployeeDetailPage() {
               label="Job title"
               value={
                 <span className="inline-flex items-center gap-1.5">
-                  <Briefcase className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <Briefcase className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   {employee.jobTitle?.title ?? "—"}
                 </span>
               }
@@ -184,13 +184,13 @@ export default function EmployeeDetailPage() {
               value={
                 managerName ? (
                   canManage ? (
-                    <Link to={`/employees/${employee.manager?.id}`} className="text-brand-700 hover:underline">
-                      {managerName} <span className="font-normal text-slate-500">({employee.manager?.employeeId})</span>
+                    <Link to={`/employees/${employee.manager?.id}`} className="text-brand-700 dark:text-brand-300 hover:underline">
+                      {managerName} <span className="font-normal text-slate-500 dark:text-slate-400">({employee.manager?.employeeId})</span>
                     </Link>
                   ) : (
                     <span>
                       {managerName}{" "}
-                      <span className="font-normal text-slate-500">
+                      <span className="font-normal text-slate-500 dark:text-slate-400">
                         {employee.manager?.jobTitle?.title ? `· ${employee.manager.jobTitle.title}` : ""}
                       </span>
                     </span>
@@ -205,7 +205,7 @@ export default function EmployeeDetailPage() {
               label="Start date"
               value={
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <CalendarDays className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   {formatDate(employee.hireDate)}
                 </span>
               }
@@ -216,12 +216,12 @@ export default function EmployeeDetailPage() {
 
         <Card className="p-5">
           <SectionTitle title="Contact details" />
-          <dl className="divide-y divide-slate-100">
+          <dl className="divide-y divide-slate-100 dark:divide-slate-800">
             <InfoRow
               label="Email"
               value={
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   {employee.email}
                 </span>
               }
@@ -231,7 +231,7 @@ export default function EmployeeDetailPage() {
               value={
                 employee.phone ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <Phone className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                     {employee.phone}
                   </span>
                 ) : (
@@ -242,7 +242,7 @@ export default function EmployeeDetailPage() {
             <InfoRow label="Address" value={employee.address || "Not shared"} />
           </dl>
           {!employee.phone && !employee.address && !employee.dateOfBirth && !employee.emergencyContact ? (
-            <p className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+            <p className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               Personal details are only shown to HR, administrators, the employee and their direct manager.
             </p>
@@ -251,47 +251,47 @@ export default function EmployeeDetailPage() {
 
         <Card className="p-5">
           <SectionTitle title="Personal details" description="Private — visible to authorised roles only" />
-          <dl className="divide-y divide-slate-100">
+          <dl className="divide-y divide-slate-100 dark:divide-slate-800">
             <InfoRow label="Date of birth" value={formatDate(employee.dateOfBirth)} />
           </dl>
-          <h3 className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-            <UserIcon className="h-4 w-4 text-slate-400" aria-hidden="true" /> Emergency contact
+          <h3 className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <UserIcon className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" /> Emergency contact
           </h3>
           {employee.emergencyContact ? (
-            <dl className="mt-1 divide-y divide-slate-100">
+            <dl className="mt-1 divide-y divide-slate-100 dark:divide-slate-800">
               <InfoRow label="Name" value={employee.emergencyContact.name} />
               <InfoRow label="Relationship" value={employee.emergencyContact.relationship || "—"} />
               <InfoRow label="Phone" value={employee.emergencyContact.phone} />
             </dl>
           ) : (
-            <p className="mt-2 text-sm text-slate-500">No emergency contact on file.</p>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No emergency contact on file.</p>
           )}
         </Card>
 
         <Card className="p-5">
           <SectionTitle title="Reporting line" />
           {employee.manager ? (
-            <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 p-4">
               <div className="flex items-center gap-3">
                 <Avatar name={employee.manager.fullName} />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-900">{employee.manager.fullName}</p>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{employee.manager.fullName}</p>
+                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                     {employee.manager.jobTitle?.title ?? "Manager"} · {employee.manager.employeeId}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 {employee.fullName} reports directly to {employee.manager.firstName}.
               </p>
             </div>
           ) : (
-            <p className="rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-500">
+            <p className="rounded-lg bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm text-slate-500 dark:text-slate-400">
               No manager is assigned. This employee is at the top of their reporting line.
             </p>
           )}
-          <dl className="mt-4 divide-y divide-slate-100">
+          <dl className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
             <InfoRow label="Record created" value={formatDate(employee.createdAt)} />
             <InfoRow label="Last updated" value={formatDate(employee.updatedAt)} />
           </dl>

@@ -45,13 +45,13 @@ function ActivityList({ items }: { items: AuditLogEntry[] }) {
     return <EmptyState title="No activity yet" description="Changes will appear here as they happen." icon={Clock} />;
   }
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-slate-100 dark:divide-slate-800">
       {items.map((item) => (
         <li key={item.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400" aria-hidden="true" />
+          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400 dark:bg-brand-400" aria-hidden="true" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-slate-700">{item.summary}</p>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="text-sm text-slate-700 dark:text-slate-300">{item.summary}</p>
+            <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
               {formatDateTime(item.createdAt)}
               {item.actorRole ? ` · ${roleLabel(item.actorRole)}` : ""}
             </p>
@@ -64,10 +64,10 @@ function ActivityList({ items }: { items: AuditLogEntry[] }) {
 
 function AnnouncementList({ items }: { items: Announcement[] }) {
   if (items.length === 0) {
-    return <p className="py-6 text-center text-sm text-slate-500">No announcements right now.</p>;
+    return <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">No announcements right now.</p>;
   }
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-slate-100 dark:divide-slate-800">
       {items.map((item) => (
         <li key={item.id} className="py-3 first:pt-0 last:pb-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -77,10 +77,10 @@ function AnnouncementList({ items }: { items: Announcement[] }) {
               </Badge>
             ) : null}
             {item.priority === "high" ? <Badge color="amber">High priority</Badge> : null}
-            <p className="text-sm font-semibold text-slate-900">{item.title}</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{item.title}</p>
           </div>
-          <p className="mt-1 line-clamp-2 text-sm text-slate-600">{item.body}</p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{item.body}</p>
+          <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
             {item.author?.name ?? "People team"} · {formatDate(item.publishAt)}
           </p>
         </li>
@@ -100,17 +100,17 @@ function UpcomingLeaveList({ items, linkTo }: { items: LeaveRequest[]; linkTo: s
     );
   }
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-slate-100 dark:divide-slate-800">
       {items.map((item) => (
         <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-slate-900">{item.employee.fullName ?? "Employee"}</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.employee.fullName ?? "Employee"}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {leaveTypeLabel(item.type)} · {formatDate(item.startDate)} – {formatDate(item.endDate)} · {item.days}{" "}
               day{item.days === 1 ? "" : "s"}
             </p>
           </div>
-          <Link to={linkTo} className="text-xs font-medium text-brand-600 hover:text-brand-700">
+          <Link to={linkTo} className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
             View leave
           </Link>
         </li>
@@ -135,12 +135,12 @@ function AttendanceBreakdown({
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {items.map((item) => (
-        <div key={item.label} className="rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5">
+        <div key={item.label} className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 px-3 py-2.5">
           <div className="flex items-center gap-2">
             <span className={cn("h-2 w-2 rounded-full", item.color)} aria-hidden="true" />
-            <p className="text-xs font-medium text-slate-500">{item.label}</p>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{item.label}</p>
           </div>
-          <p className="mt-1 text-xl font-bold text-slate-900">{item.value}</p>
+          <p className="mt-1 text-xl font-bold text-slate-900 dark:text-slate-100">{item.value}</p>
         </div>
       ))}
     </div>
@@ -189,21 +189,21 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
             title="Attendance today"
             description={formatDate(att.date)}
             action={
-              <Link to="/attendance" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/attendance" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 Open attendance <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             }
           />
           <AttendanceBreakdown counts={att} />
           {data.todayAttendanceRecords && data.todayAttendanceRecords.length > 0 ? (
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
               {data.todayAttendanceRecords.map((record) => (
                 <li key={record.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="font-medium text-slate-700">{record.employee.fullName ?? "Employee"}</span>
-                  <span className="text-slate-500">
+                  <span className="font-medium text-slate-700 dark:text-slate-300">{record.employee.fullName ?? "Employee"}</span>
+                  <span className="text-slate-500 dark:text-slate-400">
                     {formatTime(record.clockIn)}
                     {record.minutesLate && record.minutesLate > 0 ? (
-                      <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m late</span>
+                      <span className="ml-2 text-xs font-medium text-rose-600 dark:text-rose-400">+{record.minutesLate}m late</span>
                     ) : null}
                   </span>
                 </li>
@@ -215,18 +215,18 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
         <Card className="p-5">
           <SectionTitle title="Headcount by department" />
           {data.headcountByDepartment.length === 0 ? (
-            <p className="py-6 text-center text-sm text-slate-500">No employees yet.</p>
+            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">No employees yet.</p>
           ) : (
             <ul className="space-y-3">
               {data.headcountByDepartment.map((row) => (
                 <li key={String(row.departmentId)}>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-slate-700">{row.name}</span>
-                    <span className="text-slate-500">{row.count}</span>
+                    <span className="font-medium text-slate-700 dark:text-slate-300">{row.name}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{row.count}</span>
                   </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-brand-500"
+                      className="h-full rounded-full bg-brand-500 dark:bg-brand-500"
                       style={{ width: `${Math.max(6, Math.round((row.count / maxDept) * 100))}%` }}
                     />
                   </div>
@@ -243,7 +243,7 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
             title="Upcoming leave"
             description="Next 30 days"
             action={
-              <Link to="/leave" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/leave" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 All requests
               </Link>
             }
@@ -255,7 +255,7 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
           <SectionTitle
             title="Recent activity"
             action={
-              <Link to="/audit-logs" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/audit-logs" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 Audit log
               </Link>
             }
@@ -267,7 +267,7 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
           <SectionTitle
             title="Announcements"
             action={
-              <Link to="/announcements" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/announcements" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 View all
               </Link>
             }
@@ -307,7 +307,7 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
             title="Leave requests waiting for you"
             description="Oldest requests first"
             action={
-              <Link to="/leave" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/leave" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 Review requests <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             }
@@ -315,15 +315,15 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
           {data.pendingLeaveItems.length === 0 ? (
             <EmptyState title="Nothing waiting" description="Your team has no pending leave requests." icon={CalendarDays} />
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.pendingLeaveItems.map((item) => (
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                       {item.employee.fullName}{" "}
-                      <span className="font-normal text-slate-500">· {leaveTypeLabel(item.type)}</span>
+                      <span className="font-normal text-slate-500 dark:text-slate-400">· {leaveTypeLabel(item.type)}</span>
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatDate(item.startDate)} – {formatDate(item.endDate)} · {item.days} day{item.days === 1 ? "" : "s"} ·{" "}
                       {item.reason}
                     </p>
@@ -339,14 +339,14 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
           <SectionTitle title="Team attendance today" description={formatDate(att.date)} />
           <AttendanceBreakdown counts={att} />
           {data.todayAttendanceRecords && data.todayAttendanceRecords.length > 0 ? (
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
               {data.todayAttendanceRecords.map((record) => (
                 <li key={record.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="font-medium text-slate-700">{record.employee.fullName ?? "Employee"}</span>
-                  <span className="text-slate-500">
+                  <span className="font-medium text-slate-700 dark:text-slate-300">{record.employee.fullName ?? "Employee"}</span>
+                  <span className="text-slate-500 dark:text-slate-400">
                     {formatTime(record.clockIn)}
                     {record.minutesLate && record.minutesLate > 0 ? (
-                      <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m late</span>
+                      <span className="ml-2 text-xs font-medium text-rose-600 dark:text-rose-400">+{record.minutesLate}m late</span>
                     ) : null}
                   </span>
                 </li>
@@ -362,7 +362,7 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
             title="Upcoming team leave"
             description="Next 30 days"
             action={
-              <Link to="/leave" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/leave" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 View all
               </Link>
             }
@@ -377,7 +377,7 @@ function ManagerDashboardView({ data }: { data: ManagerDashboard }) {
           <SectionTitle
             title="Announcements"
             action={
-              <Link to="/announcements" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/announcements" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 View all
               </Link>
             }
@@ -460,30 +460,30 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           {today ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-500">Status</span>
+                <span className="text-slate-500 dark:text-slate-400">Status</span>
                 <StatusBadge status={today.status} />
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-500">Clock in</span>
-                <span className="font-medium text-slate-800">
+                <span className="text-slate-500 dark:text-slate-400">Clock in</span>
+                <span className="font-medium text-slate-800 dark:text-slate-200">
                   {formatTime(today.clockIn)}
                   {today.minutesLate && today.minutesLate > 0 ? (
-                    <span className="ml-2 text-xs font-medium text-rose-600">+{today.minutesLate}m late</span>
+                    <span className="ml-2 text-xs font-medium text-rose-600 dark:text-rose-400">+{today.minutesLate}m late</span>
                   ) : null}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-500">Clock out</span>
-                <span className="font-medium text-slate-800">{formatTime(today.clockOut)}</span>
+                <span className="text-slate-500 dark:text-slate-400">Clock out</span>
+                <span className="font-medium text-slate-800 dark:text-slate-200">{formatTime(today.clockOut)}</span>
               </div>
               {today.isIncomplete ? <Badge color="amber">Incomplete — missing clock-out</Badge> : null}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">You have not clocked in yet today.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">You have not clocked in yet today.</p>
           )}
           <div className="mt-4">
             {isDone ? (
-              <p className="text-sm text-emerald-700">Your day is complete. See you tomorrow.</p>
+              <p className="text-sm text-emerald-700 dark:text-emerald-300">Your day is complete. See you tomorrow.</p>
             ) : isOpen ? (
               <Button onClick={() => clock("out")} loading={busy} variant="secondary" icon={LogOut} className="w-full">
                 Clock out
@@ -496,7 +496,7 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           </div>
           <Link
             to="/attendance"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
           >
             Attendance history <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -506,7 +506,7 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           <SectionTitle
             title="Upcoming leave"
             action={
-              <Link to="/leave" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/leave" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 Request leave
               </Link>
             }
@@ -514,12 +514,12 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           {(data.leave?.upcoming ?? []).length === 0 ? (
             <EmptyState title="No upcoming leave" description="Requests you submit will show up here." icon={CalendarDays} />
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {(data.leave?.upcoming ?? []).map((item) => (
                 <li key={item.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
                   <div>
-                    <p className="text-sm font-medium text-slate-900">{leaveTypeLabel(item.type)}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{leaveTypeLabel(item.type)}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatDate(item.startDate)} – {formatDate(item.endDate)} · {item.days} day{item.days === 1 ? "" : "s"}
                     </p>
                   </div>
@@ -541,15 +541,15 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
               ["Incomplete", data.attendanceThisMonth?.incomplete ?? 0],
               ["Documents", data.documentCount ?? 0],
             ].map(([label, value]) => (
-              <div key={String(label)} className="rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5">
-                <p className="text-xs font-medium text-slate-500">{label}</p>
-                <p className="mt-0.5 text-xl font-bold text-slate-900">{value}</p>
+              <div key={String(label)} className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 px-3 py-2.5">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
+                <p className="mt-0.5 text-xl font-bold text-slate-900 dark:text-slate-100">{value}</p>
               </div>
             ))}
           </div>
           <Link
             to="/documents"
-            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
           >
             <FileText className="h-4 w-4" aria-hidden="true" /> My documents
           </Link>
@@ -561,7 +561,7 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           <SectionTitle
             title="Announcements"
             action={
-              <Link to="/announcements" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/announcements" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 View all
               </Link>
             }
@@ -572,7 +572,7 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           <SectionTitle
             title="My recent leave requests"
             action={
-              <Link to="/leave" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+              <Link to="/leave" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
                 All requests
               </Link>
             }
@@ -580,12 +580,12 @@ function EmployeeDashboardView({ data, onChanged }: { data: EmployeeDashboard; o
           {(data.recentLeave ?? []).length === 0 ? (
             <EmptyState title="No leave requests yet" description="Submit your first request from the Leave page." icon={CalendarDays} />
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {(data.recentLeave ?? []).map((item) => (
                 <li key={item.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
                   <div>
-                    <p className="text-sm font-medium text-slate-900">{leaveTypeLabel(item.type)}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{leaveTypeLabel(item.type)}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatDate(item.startDate)} – {formatDate(item.endDate)} · {item.days} day{item.days === 1 ? "" : "s"}
                     </p>
                   </div>
@@ -623,8 +623,8 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Welcome back, {greetingName}</h1>
-        <p className="mt-1 text-sm text-slate-500">{subtitle[user.role]}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Welcome back, {greetingName}</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{subtitle[user.role]}</p>
       </div>
       {error ? (
         <div className="mb-4">

@@ -51,7 +51,7 @@ const PAGE_SIZE = 8;
 
 
 function RatingDisplay({ value }: { value: number | null }) {
-  if (!value) return <span className="text-xs text-slate-400">Not rated</span>;
+  if (!value) return <span className="text-xs text-slate-400 dark:text-slate-500">Not rated</span>;
   return (
     <span
       className="inline-flex items-center gap-0.5"
@@ -62,8 +62,8 @@ function RatingDisplay({ value }: { value: number | null }) {
           key={step}
           className={
             step <= value
-              ? "h-3.5 w-3.5 fill-amber-400 text-amber-400"
-              : "h-3.5 w-3.5 text-slate-300"
+              ? "h-3.5 w-3.5 fill-amber-400 text-amber-400 dark:text-amber-400"
+              : "h-3.5 w-3.5 text-slate-300 dark:text-slate-600"
           }
           aria-hidden="true"
         />
@@ -326,7 +326,7 @@ function ReviewFormModal({
             </Select>
           </Field>
         ) : (
-          <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
+          <p className="rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400">
             Reviewer: <strong>{currentReviewerName}</strong> (you). Managers can
             only review their direct reports.
           </p>
@@ -334,7 +334,7 @@ function ReviewFormModal({
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-800">Goals</h3>
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Goals</h3>
             <Button
               variant="outline"
               size="sm"
@@ -351,7 +351,7 @@ function ReviewFormModal({
             </Button>
           </div>
           {errors.goals ? (
-            <p className="mb-2 text-xs font-medium text-rose-600">
+            <p className="mb-2 text-xs font-medium text-rose-600 dark:text-rose-400">
               {errors.goals}
             </p>
           ) : null}
@@ -359,7 +359,7 @@ function ReviewFormModal({
             {goals.map((goal, index) => (
               <div
                 key={index}
-                className="rounded-lg border border-slate-200 bg-slate-50/50 p-3"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 p-3"
               >
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
                   <div className="sm:col-span-5">
@@ -428,7 +428,7 @@ function ReviewFormModal({
                         current.filter((_, i) => i !== index),
                       )
                     }
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:text-rose-700"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Remove
                     goal
@@ -637,32 +637,32 @@ function ReviewDetailModal({
       }
     >
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
-          <p className="text-xs font-medium text-slate-500">Employee</p>
-          <p className="mt-1 text-sm font-semibold text-slate-900">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 p-3">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Employee</p>
+          <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
             {review.employee.fullName ?? "—"}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {review.employee.jobTitle?.title ?? ""}{" "}
             {review.employee.department?.name
               ? `· ${review.employee.department.name}`
               : ""}
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
-          <p className="text-xs font-medium text-slate-500">Reviewer</p>
-          <p className="mt-1 text-sm font-semibold text-slate-900">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 p-3">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Reviewer</p>
+          <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
             {review.reviewer?.name ?? "—"}
           </p>
-          <p className="text-xs text-slate-500">{review.cycle.name ?? "—"}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{review.cycle.name ?? "—"}</p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
-          <p className="text-xs font-medium text-slate-500">Status</p>
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 p-3">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Status</p>
           <div className="mt-1.5 flex items-center gap-2">
             <StatusBadge status={review.status} />
             <RatingDisplay value={review.overallRating} />
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {review.submittedAt
               ? `Submitted ${formatDate(review.submittedAt)}`
               : "Not submitted yet"}
@@ -680,11 +680,11 @@ function ReviewDetailModal({
         </Alert>
       ) : null}
 
-      <h3 className="mb-2 text-sm font-semibold text-slate-800">
+      <h3 className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
         Goals and ratings
       </h3>
       {review.goals.length === 0 ? (
-        <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-500">
+        <p className="rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-500 dark:text-slate-400">
           No goals were added to this review.
         </p>
       ) : (
@@ -692,16 +692,16 @@ function ReviewDetailModal({
           {review.goals.map((goal, index) => (
             <li
               key={goal.id ?? index}
-              className="rounded-lg border border-slate-200 p-3.5"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 p-3.5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {goal.title}
                 </p>
                 <RatingDisplay value={goal.rating} />
               </div>
               {goal.description ? (
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                   {goal.description}
                 </p>
               ) : null}
@@ -715,27 +715,27 @@ function ReviewDetailModal({
           ["Strengths", review.strengths],
           ["Areas for improvement", review.areasForImprovement],
         ].map(([label, text]) => (
-          <div key={label} className="rounded-lg border border-slate-200 p-3.5">
-            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <div key={label} className="rounded-lg border border-slate-200 dark:border-slate-700 p-3.5">
+            <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
               {label}
             </p>
-            <p className="mt-1.5 text-sm whitespace-pre-line text-slate-700">
+            <p className="mt-1.5 text-sm whitespace-pre-line text-slate-700 dark:text-slate-300">
               {text || "Not provided."}
             </p>
           </div>
         ))}
       </div>
       {review.comments ? (
-        <div className="mt-4 rounded-lg border border-slate-200 p-3.5">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+        <div className="mt-4 rounded-lg border border-slate-200 dark:border-slate-700 p-3.5">
+          <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
             Additional comments
           </p>
-          <p className="mt-1.5 text-sm whitespace-pre-line text-slate-700">
+          <p className="mt-1.5 text-sm whitespace-pre-line text-slate-700 dark:text-slate-300">
             {review.comments}
           </p>
         </div>
       ) : null}
-      <p className="mt-4 text-xs text-slate-400">
+      <p className="mt-4 text-xs text-slate-400 dark:text-slate-500">
         Last updated {formatDateTime(review.updatedAt)}
       </p>
     </Modal>
@@ -1099,7 +1099,7 @@ export default function PerformancePage() {
       {tab === "reviews" ? (
         <>
           <Card>
-            <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+            <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 dark:border-slate-700 p-4">
               <Field
                 label="Review cycle"
                 htmlFor="perfCycleFilter"
@@ -1223,14 +1223,14 @@ export default function PerformancePage() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {reviews.data.items.map((review) => (
-                        <tr key={review.id} className="hover:bg-slate-50/70">
+                        <tr key={review.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                           <td className="table-td">
-                            <p className="text-sm font-semibold text-slate-900">
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                               {review.employee.fullName ?? "Employee"}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                               {review.employee.jobTitle?.title ?? ""}{" "}
                               {review.employee.employeeId
                                 ? `· ${review.employee.employeeId}`
@@ -1257,7 +1257,7 @@ export default function PerformancePage() {
                               <button
                                 type="button"
                                 onClick={() => setDetail(review)}
-                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/30"
                                 aria-label={`View review for ${review.employee.fullName ?? "employee"}`}
                               >
                                 <Eye
@@ -1321,7 +1321,7 @@ export default function PerformancePage() {
             cycles.data.map((cycle) => (
               <Card key={cycle.id} className="flex flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     {cycle.name}
                   </h3>
                   <Badge
@@ -1336,16 +1336,16 @@ export default function PerformancePage() {
                     {titleCase(cycle.status)}
                   </Badge>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   {formatDate(cycle.startDate)} – {formatDate(cycle.endDate)}
                 </p>
                 {cycle.description ? (
-                  <p className="mt-3 text-sm text-slate-600">
+                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
                     {cycle.description}
                   </p>
                 ) : null}
                 {isAdmin ? (
-                  <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3">
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
                     <Button
                       variant="outline"
                       size="sm"

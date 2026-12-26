@@ -86,13 +86,13 @@ export default function AuditLogPage() {
       />
 
       <Card>
-        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 dark:border-slate-700 p-4">
           <div className="relative min-w-48 flex-1">
             <label htmlFor="auditSearch" className="sr-only">
               Search audit log
             </label>
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
               aria-hidden="true"
             />
             <Input
@@ -180,22 +180,22 @@ export default function AuditLogPage() {
                     <th scope="col" className="table-th">Summary</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {data.items.map((entry) => (
-                    <tr key={entry.id} className="hover:bg-slate-50/70">
+                    <tr key={entry.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                       <td className="table-td whitespace-nowrap align-top">
-                        <span className="text-xs text-slate-600">{formatDateTime(entry.createdAt)}</span>
+                        <span className="text-xs text-slate-600 dark:text-slate-400">{formatDateTime(entry.createdAt)}</span>
                       </td>
                       <td className="table-td align-top">
-                        <p className="text-sm font-medium text-slate-900">{entry.actorName}</p>
-                        <p className="text-xs text-slate-500">{entry.actorRole ? roleLabel(entry.actorRole) : "System"}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{entry.actorName}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{entry.actorRole ? roleLabel(entry.actorRole) : "System"}</p>
                       </td>
                       <td className="table-td align-top">
                         <Badge color={actionColor(entry.action)}>{entry.action.replace(/\./g, " · ")}</Badge>
                       </td>
                       <td className="table-td align-top">
-                        <p className="text-sm text-slate-700">{entry.summary}</p>
-                        <p className="mt-0.5 text-xs text-slate-400">{titleCase(entry.entityType)}</p>
+                        <p className="text-sm text-slate-700 dark:text-slate-300">{entry.summary}</p>
+                        <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{titleCase(entry.entityType)}</p>
                       </td>
                     </tr>
                   ))}

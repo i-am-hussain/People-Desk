@@ -125,7 +125,7 @@ export default function EmployeesPage() {
           canManage ? (
             <Link
               to="/employees/new"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 dark:bg-brand-600 px-3.5 py-2 text-sm font-medium text-white dark:text-white shadow-sm hover:bg-brand-700"
             >
               <Plus className="h-4 w-4" aria-hidden="true" /> Add employee
             </Link>
@@ -134,10 +134,10 @@ export default function EmployeesPage() {
       />
 
       <Card>
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-700 p-4 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
               aria-hidden="true"
             />
             <Input
@@ -216,12 +216,12 @@ export default function EmployeesPage() {
         </div>
 
         {hasFilters ? (
-          <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/60 px-4 py-2 text-xs text-slate-500">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/60 px-4 py-2 text-xs text-slate-500 dark:text-slate-400">
             <span>Filters are active. Results update automatically.</span>
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 font-medium text-brand-600 hover:text-brand-700"
+              className="inline-flex items-center gap-1 font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters
             </button>
@@ -251,7 +251,7 @@ export default function EmployeesPage() {
               ) : canManage ? (
                 <Link
                   to="/employees/new"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand-600 dark:bg-brand-600 px-3.5 py-2 text-sm font-medium text-white dark:text-white hover:bg-brand-700"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" /> Add employee
                 </Link>
@@ -287,11 +287,11 @@ export default function EmployeesPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className={cn("divide-y divide-slate-100 bg-white", loading && "opacity-60")}>
+                <tbody className={cn("divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-800", loading && "opacity-60")}>
                   {rows.map((employee) => {
                     const canOpen = role !== "employee";
                     return (
-                      <tr key={employee.id} className="hover:bg-slate-50/70">
+                      <tr key={employee.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                         <td className="table-td">
                           <div className="flex items-center gap-3">
                             <Avatar name={employee.fullName} />
@@ -299,16 +299,16 @@ export default function EmployeesPage() {
                               {canOpen ? (
                                 <Link
                                   to={`/employees/${employee.id}`}
-                                  className="block truncate text-sm font-semibold text-slate-900 hover:text-brand-700"
+                                  className="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-brand-700 dark:hover:text-brand-300"
                                 >
                                   {employee.fullName}
                                 </Link>
                               ) : (
-                                <span className="block truncate text-sm font-semibold text-slate-900">
+                                <span className="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                                   {employee.fullName}
                                 </span>
                               )}
-                              <span className="block truncate text-xs text-slate-500">{employee.email}</span>
+                              <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{employee.email}</span>
                             </div>
                           </div>
                         </td>
@@ -329,7 +329,7 @@ export default function EmployeesPage() {
                             {canOpen ? (
                               <Link
                                 to={`/employees/${employee.id}`}
-                                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/30"
                               >
                                 View
                               </Link>
@@ -338,7 +338,7 @@ export default function EmployeesPage() {
                               <>
                                 <Link
                                   to={`/employees/${employee.id}/edit`}
-                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                                   aria-label={`Edit ${employee.fullName}`}
                                 >
                                   <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -350,7 +350,7 @@ export default function EmployeesPage() {
                                       setArchiveMode("restore");
                                       setArchiveTarget(employee);
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
+                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                                     aria-label={`Restore ${employee.fullName}`}
                                   >
                                     <ArchiveRestore className="h-3.5 w-3.5" aria-hidden="true" />
@@ -362,7 +362,7 @@ export default function EmployeesPage() {
                                       setArchiveMode("archive");
                                       setArchiveTarget(employee);
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30"
                                     aria-label={`Archive ${employee.fullName}`}
                                   >
                                     <Archive className="h-3.5 w-3.5" aria-hidden="true" />

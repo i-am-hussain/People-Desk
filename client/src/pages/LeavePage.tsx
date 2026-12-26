@@ -157,7 +157,7 @@ function RequestLeaveModal({
           </Field>
         </div>
         {days > 0 ? (
-          <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-800" role="status">
+          <p className="rounded-lg bg-brand-50 dark:bg-brand-900/30 px-3 py-2 text-sm text-brand-800 dark:text-brand-200" role="status">
             This request covers <strong>{days}</strong> calendar day{days === 1 ? "" : "s"}. Weekends and public
             holidays are counted.
           </p>
@@ -249,14 +249,14 @@ function DecisionModal({
           <Alert tone="error">{error}</Alert>
         </div>
       ) : null}
-      <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-        <p className="font-semibold text-slate-900">{request.employee.fullName}</p>
-        <p className="mt-0.5 text-slate-600">
+      <div className="mb-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-4 text-sm">
+        <p className="font-semibold text-slate-900 dark:text-slate-100">{request.employee.fullName}</p>
+        <p className="mt-0.5 text-slate-600 dark:text-slate-400">
           {leaveTypeLabel(request.type)} · {formatDate(request.startDate)} – {formatDate(request.endDate)} ·{" "}
           {request.days} day{request.days === 1 ? "" : "s"}
         </p>
-        <p className="mt-2 text-slate-600">
-          <span className="font-medium text-slate-700">Reason:</span> {request.reason}
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
+          <span className="font-medium text-slate-700 dark:text-slate-300">Reason:</span> {request.reason}
         </p>
       </div>
       <form id="decision-form" onSubmit={submit} noValidate>
@@ -305,23 +305,23 @@ function LeaveDetailModal({ request, onClose }: { request: LeaveRequest | null; 
         </Button>
       }
     >
-      <dl className="divide-y divide-slate-100">
+      <dl className="divide-y divide-slate-100 dark:divide-slate-800">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-start justify-between gap-6 py-2.5 text-sm">
-            <dt className="text-slate-500">{label}</dt>
-            <dd className="text-right font-medium text-slate-900">{value}</dd>
+            <dt className="text-slate-500 dark:text-slate-400">{label}</dt>
+            <dd className="text-right font-medium text-slate-900 dark:text-slate-100">{value}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-4 space-y-3">
-        <div className="rounded-lg border border-slate-200 p-3.5">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Reason</p>
-          <p className="mt-1 text-sm text-slate-700">{request.reason}</p>
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 p-3.5">
+          <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">Reason</p>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{request.reason}</p>
         </div>
         {request.status !== "pending" && request.status !== "withdrawn" ? (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Decision note</p>
-            <p className="mt-1 text-sm text-slate-700">{request.decisionNote || "No note was added."}</p>
+          <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3.5">
+            <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">Decision note</p>
+            <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{request.decisionNote || "No note was added."}</p>
           </div>
         ) : null}
       </div>
@@ -442,7 +442,7 @@ export default function LeavePage() {
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 dark:border-slate-700 p-4">
           <Field label="Status" htmlFor="leaveStatusFilter" className="w-full sm:w-auto">
             <Select
               id="leaveStatusFilter"
@@ -525,22 +525,22 @@ export default function LeavePage() {
                     <th scope="col" className="table-th text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {data.items.map((request) => {
                     const isOwn = request.employee.id === user?.employee?.id;
                     const isPending = request.status === "pending";
                     const canDecide = isPending && !isOwn && (canReviewAny || isManager);
                     const canWithdraw = isPending && isOwn;
                     return (
-                      <tr key={request.id} className="hover:bg-slate-50/70">
+                      <tr key={request.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                         <td className="table-td">
                           <div className="flex items-center gap-3">
                             <Avatar name={request.employee.fullName ?? "Employee"} />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-slate-900">
+                              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                                 {request.employee.fullName ?? "Employee"}
                               </p>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-slate-500 dark:text-slate-400">
                                 {request.employee.department?.name ?? ""}
                                 {request.employee.department?.name ? " · " : ""}
                                 {request.employee.employeeId ?? ""}
@@ -559,11 +559,11 @@ export default function LeavePage() {
                         <td className="table-td hidden lg:table-cell">
                           {request.reviewer ? (
                             <div>
-                              <p className="text-sm text-slate-700">{request.reviewer.name}</p>
-                              <p className="text-xs text-slate-500">{formatDateTime(request.reviewedAt)}</p>
+                              <p className="text-sm text-slate-700 dark:text-slate-300">{request.reviewer.name}</p>
+                              <p className="text-xs text-slate-500 dark:text-slate-400">{formatDateTime(request.reviewedAt)}</p>
                             </div>
                           ) : (
-                            <span className="text-xs text-slate-400">—</span>
+                            <span className="text-xs text-slate-400 dark:text-slate-500">—</span>
                           )}
                         </td>
                         <td className="table-td">
@@ -571,7 +571,7 @@ export default function LeavePage() {
                             <button
                               type="button"
                               onClick={() => setDetailTarget(request)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                               aria-label={`View leave request from ${request.employee.fullName ?? "employee"}`}
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" /> View
@@ -581,14 +581,14 @@ export default function LeavePage() {
                                 <button
                                   type="button"
                                   onClick={() => setDecisionTarget({ request, decision: "approved" })}
-                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
+                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                                 >
                                   <Check className="h-3.5 w-3.5" aria-hidden="true" /> Approve
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setDecisionTarget({ request, decision: "rejected" })}
-                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30"
                                 >
                                   <X className="h-3.5 w-3.5" aria-hidden="true" /> Reject
                                 </button>
@@ -598,7 +598,7 @@ export default function LeavePage() {
                               <button
                                 type="button"
                                 onClick={() => setWithdrawTarget(request)}
-                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30"
                               >
                                 Withdraw
                               </button>

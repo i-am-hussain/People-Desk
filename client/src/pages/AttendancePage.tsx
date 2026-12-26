@@ -164,7 +164,7 @@ function CorrectionModal({
             required
           />
         </Field>
-        <div className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+        <div className="rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
           Current: {titleCase(record.status)} · in {formatTime(record.clockIn)} · out {formatTime(record.clockOut)}
           {record.isIncomplete ? " · Incomplete" : ""}
         </div>
@@ -331,7 +331,7 @@ function ManualEntryModal({
             </Field>
           </div>
         ) : (
-          <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+          <p className="rounded-lg bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400">
             Absent records do not store clock-in or clock-out times.
           </p>
         )}
@@ -365,30 +365,30 @@ function HistoryModal({ record, onClose }: { record: AttendanceRecord | null; on
       }
     >
       {record.corrections.length === 0 ? (
-        <p className="text-sm text-slate-500">This record has not been corrected.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">This record has not been corrected.</p>
       ) : (
         <ol className="space-y-4">
           {record.corrections
             .slice()
             .reverse()
             .map((correction, index) => (
-              <li key={correction.id || index} className="rounded-lg border border-slate-200 p-4">
+              <li key={correction.id || index} className="rounded-lg border border-slate-200 dark:border-slate-700 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-slate-900">{correction.reason}</p>
-                  <p className="text-xs text-slate-500">{formatDateTime(correction.changedAt)}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{correction.reason}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{formatDateTime(correction.changedAt)}</p>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500">Changed by {correction.changedBy?.name ?? "Unknown"}</p>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Changed by {correction.changedBy?.name ?? "Unknown"}</p>
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                  <div className="rounded-md bg-slate-50 p-2.5">
-                    <dt className="font-semibold text-slate-500">Before</dt>
-                    <dd className="mt-1 text-slate-700">
+                  <div className="rounded-md bg-slate-50 dark:bg-slate-900 p-2.5">
+                    <dt className="font-semibold text-slate-500 dark:text-slate-400">Before</dt>
+                    <dd className="mt-1 text-slate-700 dark:text-slate-300">
                       {correction.before.status ? titleCase(correction.before.status) : "—"} · in{" "}
                       {formatTime(correction.before.clockIn)} · out {formatTime(correction.before.clockOut)}
                     </dd>
                   </div>
-                  <div className="rounded-md bg-brand-50 p-2.5">
-                    <dt className="font-semibold text-brand-700">After</dt>
-                    <dd className="mt-1 text-slate-700">
+                  <div className="rounded-md bg-brand-50 dark:bg-brand-900/30 p-2.5">
+                    <dt className="font-semibold text-brand-700 dark:text-brand-300">After</dt>
+                    <dd className="mt-1 text-slate-700 dark:text-slate-300">
                       {correction.after.status ? titleCase(correction.after.status) : "—"} · in{" "}
                       {formatTime(correction.after.clockIn)} · out {formatTime(correction.after.clockOut)}
                     </dd>
@@ -487,19 +487,19 @@ export default function AttendancePage() {
       <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <ClockCard onChanged={reload} />
         <Card className="p-5 lg:col-span-2">
-          <h2 className="text-base font-semibold text-slate-900">How attendance works</h2>
-          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">How attendance works</h2>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
             <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500 dark:bg-brand-500" aria-hidden="true" />
               One record per employee per day. Clock-in is only allowed during office hours (09:00-20:00). Clocking in after 09:00 is marked as late, with the delay shown in minutes.
             </li>
             <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500 dark:bg-brand-500" aria-hidden="true" />
               A record with a clock-in and no clock-out is flagged as <strong>incomplete</strong> until it is closed
               or corrected by HR.
             </li>
             <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500 dark:bg-brand-500" aria-hidden="true" />
               HR and administrators can correct records. Every correction needs a reason and is kept in the record's
               history and the audit log.
             </li>
@@ -508,7 +508,7 @@ export default function AttendancePage() {
       </div>
 
       <Card>
-        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 dark:border-slate-700 p-4">
           <Field label="From" htmlFor="attFrom" className="w-full sm:w-auto">
             <Input
               id="attFrom"
@@ -616,18 +616,18 @@ export default function AttendancePage() {
                     <th scope="col" className="table-th text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className={data.items.length ? "divide-y divide-slate-100" : ""}>
+                <tbody className={data.items.length ? "divide-y divide-slate-100 dark:divide-slate-800" : ""}>
                   {data.items.map((record) => (
-                    <tr key={record.id} className="hover:bg-slate-50/70">
+                    <tr key={record.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                       <td className="table-td">
-                        <p className="font-medium text-slate-900">{record.employee.fullName ?? "Employee"}</p>
-                        <p className="font-mono text-xs text-slate-500">{record.employee.employeeId ?? ""}</p>
+                        <p className="font-medium text-slate-900 dark:text-slate-100">{record.employee.fullName ?? "Employee"}</p>
+                        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">{record.employee.employeeId ?? ""}</p>
                       </td>
                       <td className="table-td whitespace-nowrap">{formatDate(record.date)}</td>
                       <td className="table-td whitespace-nowrap">
                         {formatTime(record.clockIn)}
                         {record.minutesLate && record.minutesLate > 0 ? (
-                          <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m</span>
+                          <span className="ml-2 text-xs font-medium text-rose-600 dark:text-rose-400">+{record.minutesLate}m</span>
                         ) : null}
                       </td>
                       <td className="table-td whitespace-nowrap">{formatTime(record.clockOut)}</td>
@@ -641,7 +641,7 @@ export default function AttendancePage() {
                             <Badge color="blue">Corrected ×{record.corrections.length}</Badge>
                           ) : null}
                           {!record.isIncomplete && record.corrections.length === 0 ? (
-                            <span className="text-xs text-slate-400">—</span>
+                            <span className="text-xs text-slate-400 dark:text-slate-500">—</span>
                           ) : null}
                         </div>
                       </td>
@@ -651,7 +651,7 @@ export default function AttendancePage() {
                             <button
                               type="button"
                               onClick={() => setHistoryTarget(record)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                               aria-label={`View correction history for ${record.employee.fullName ?? "employee"} on ${record.date}`}
                             >
                               <History className="h-3.5 w-3.5" aria-hidden="true" /> History
@@ -661,7 +661,7 @@ export default function AttendancePage() {
                             <button
                               type="button"
                               onClick={() => setCorrectionTarget(record)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/30"
                               aria-label={`Correct attendance for ${record.employee.fullName ?? "employee"} on ${record.date}`}
                             >
                               <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Correct

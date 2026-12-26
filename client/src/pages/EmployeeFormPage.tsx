@@ -181,7 +181,7 @@ export default function EmployeeFormPage() {
   if (error && !data.employee && isEdit) {
     return (
       <div>
-        <Link to="/employees" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
+        <Link to="/employees" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to employees
         </Link>
         <Card className="p-6">
@@ -200,7 +200,7 @@ export default function EmployeeFormPage() {
     <div>
       <Link
         to={isEdit ? `/employees/${id}` : "/employees"}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {isEdit ? "Back to employee" : "Back to employees"}
       </Link>
@@ -232,7 +232,7 @@ export default function EmployeeFormPage() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <Card className="p-5 sm:p-6">
-          <h2 className="mb-4 text-base font-semibold text-slate-900">Employment details</h2>
+          <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">Employment details</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Employee ID" htmlFor="employeeId" error={errors.employeeId} required hint="Example: EMP-0031">
               <Input
@@ -323,7 +323,7 @@ export default function EmployeeFormPage() {
         </Card>
 
         <Card className="p-5 sm:p-6">
-          <h2 className="mb-4 text-base font-semibold text-slate-900">Personal and contact details</h2>
+          <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">Personal and contact details</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="First name" htmlFor="firstName" error={errors.firstName} required>
               <Input
@@ -388,8 +388,8 @@ export default function EmployeeFormPage() {
             </Field>
           </div>
 
-          <h3 className="mt-6 mb-3 text-sm font-semibold text-slate-800">Emergency contact</h3>
-          <p className="mb-3 text-xs text-slate-500">
+          <h3 className="mt-6 mb-3 text-sm font-semibold text-slate-800 dark:text-slate-200">Emergency contact</h3>
+          <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
             Fill in both name and phone to save an emergency contact. Relationship is optional.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -432,7 +432,7 @@ export default function EmployeeFormPage() {
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Link
             to={isEdit ? `/employees/${id}` : "/employees"}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
           >
             Cancel
           </Link>

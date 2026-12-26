@@ -251,25 +251,25 @@ export default function OrganizationPage() {
                     <th scope="col" className="table-th text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {departments.data.map((department) => (
-                    <tr key={department.id} className="hover:bg-slate-50/70">
+                    <tr key={department.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                       <td className="table-td">
-                        <p className="font-semibold text-slate-900">{department.name}</p>
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">{department.name}</p>
                         {department.description ? (
-                          <p className="mt-0.5 max-w-md text-xs text-slate-500">{department.description}</p>
+                          <p className="mt-0.5 max-w-md text-xs text-slate-500 dark:text-slate-400">{department.description}</p>
                         ) : null}
                       </td>
                       <td className="table-td hidden md:table-cell">
                         {department.head ? (
                           <div>
-                            <p className="text-sm text-slate-800">{department.head.fullName}</p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-sm text-slate-800 dark:text-slate-200">{department.head.fullName}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                               {department.head.jobTitle ?? "Department head"} · {department.head.employeeId}
                             </p>
                           </div>
                         ) : (
-                          <span className="text-slate-400">No head assigned</span>
+                          <span className="text-slate-400 dark:text-slate-500">No head assigned</span>
                         )}
                       </td>
                       <td className="table-td">{department.employeeCount}</td>
@@ -283,7 +283,7 @@ export default function OrganizationPage() {
                           <button
                             type="button"
                             onClick={() => openDeptModal(department)}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                             aria-label={`Edit ${department.name}`}
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
@@ -297,7 +297,7 @@ export default function OrganizationPage() {
                                 ? "Reassign employees to another department before deleting"
                                 : "Delete department"
                             }
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30 disabled:cursor-not-allowed disabled:text-slate-300 dark:disabled:text-slate-600"
                             aria-label={`Delete ${department.name}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
@@ -310,7 +310,7 @@ export default function OrganizationPage() {
               </table>
             </TableWrap>
           )}
-          <div className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500">
+          <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
             Departments that still have employees cannot be deleted. Set a department to inactive to hide it from new
             assignments. {employees.error ? "Employee list for the head selector could not be loaded." : ""}
           </div>
@@ -343,13 +343,13 @@ export default function OrganizationPage() {
                     <th scope="col" className="table-th text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {jobTitles.data.map((jobTitle) => (
-                    <tr key={jobTitle.id} className="hover:bg-slate-50/70">
+                    <tr key={jobTitle.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                       <td className="table-td">
-                        <p className="font-semibold text-slate-900">{jobTitle.title}</p>
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">{jobTitle.title}</p>
                         {jobTitle.description ? (
-                          <p className="mt-0.5 max-w-xl text-xs text-slate-500">{jobTitle.description}</p>
+                          <p className="mt-0.5 max-w-xl text-xs text-slate-500 dark:text-slate-400">{jobTitle.description}</p>
                         ) : null}
                       </td>
                       <td className="table-td">{jobTitle.employeeCount}</td>
@@ -363,7 +363,7 @@ export default function OrganizationPage() {
                           <button
                             type="button"
                             onClick={() => openJobModal(jobTitle)}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                             aria-label={`Edit ${jobTitle.title}`}
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
@@ -377,7 +377,7 @@ export default function OrganizationPage() {
                                 ? "Reassign employees to another job title before deleting"
                                 : "Delete job title"
                             }
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30 disabled:cursor-not-allowed disabled:text-slate-300 dark:disabled:text-slate-600"
                             aria-label={`Delete ${jobTitle.title}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
@@ -390,7 +390,7 @@ export default function OrganizationPage() {
               </table>
             </TableWrap>
           )}
-          <div className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500">
+          <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
             Job titles that are still assigned to employees cannot be deleted. Set a job title to inactive to hide
             it from new assignments.
           </div>
@@ -457,10 +457,10 @@ export default function OrganizationPage() {
               ))}
             </Select>
           </Field>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
               checked={deptForm.isActive}
               onChange={(event) => setDeptForm({ ...deptForm, isActive: event.target.checked })}
             />
@@ -514,10 +514,10 @@ export default function OrganizationPage() {
               invalid={!!jobErrors.description}
             />
           </Field>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
               checked={jobForm.isActive}
               onChange={(event) => setJobForm({ ...jobForm, isActive: event.target.checked })}
             />
