@@ -139,6 +139,7 @@ export interface AttendanceRecord {
   status: AttendanceStatus;
   notes: string;
   isIncomplete: boolean;
+  minutesLate?: number;
   corrections: AttendanceCorrection[];
   createdAt: string;
   updatedAt: string;
@@ -274,6 +275,7 @@ export interface AdminDashboard {
   pendingLeave: number;
   upcomingLeave: { count: number; items: LeaveRequest[] };
   attendanceToday: AttendanceCounts;
+  todayAttendanceRecords: AttendanceRecord[];
   headcountByDepartment: { departmentId: string; name: string; count: number }[];
   recentActivity: AuditLogEntry[];
   reviews: { awaitingAcknowledgement: number };
@@ -287,6 +289,7 @@ export interface ManagerDashboard {
   pendingLeaveItems: LeaveRequest[];
   upcomingTeamLeave: { count: number; items: LeaveRequest[] };
   teamAttendanceToday: AttendanceCounts;
+  todayAttendanceRecords: AttendanceRecord[];
   reviews: { draftsToComplete: number };
   recentActivity: AuditLogEntry[];
   announcements: Announcement[];

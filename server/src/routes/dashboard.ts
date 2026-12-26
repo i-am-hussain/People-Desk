@@ -114,6 +114,7 @@ router.get("/", async (req, res) => {
       upcomingLeaveCount,
       upcomingLeave,
       todayCounts,
+      todayRecords,
       departmentRows,
       recentLogs,
       awaitingAcknowledgement,
@@ -131,6 +132,11 @@ router.get("/", async (req, res) => {
         .limit(6)
         .lean(),
       attendanceCounts({ date: today }),
+      Attendance.find({ date: today })
+        .populate({ path: 'employee', select: 'employeeId firstName lastName' })
+        .sort({ clockIn: 1 })
+        .limit(50)
+        .lean(),
       Employee.aggregate([
         { $match: { archivedAt: null } },
         { $group: { _id: "$department", count: { $sum: 1 } } },
@@ -169,6 +175,7 @@ router.get("/", async (req, res) => {
         ...todayCounts,
         notClockedIn: Math.max(0, currentEmployees - todayCounts.recorded),
       },
+      todayAttendanceRecords: todayRecords.map((record) => attendanceView(record)),
       headcountByDepartment: departmentRows as { departmentId: string; name: string; count: number }[],
       recentActivity: recentLogs.map(auditView),
       reviews: { awaitingAcknowledgement: awaitingAcknowledgement },
@@ -190,6 +197,7 @@ router.get("/", async (req, res) => {
       upcomingCount,
       upcomingItems,
       todayCounts,
+      todayRecords,
       recentLogs,
       reviewsToComplete,
     ] = await Promise.all([
@@ -216,6 +224,11 @@ router.get("/", async (req, res) => {
         .limit(5)
         .lean(),
       attendanceCounts({ date: today, employee: { $in: teamObjectIds } }),
+      Attendance.find({ date: today, employee: { $in: teamObjectIds } })
+        .populate({ path: 'employee', select: 'employeeId firstName lastName' })
+        .sort({ clockIn: 1 })
+        .limit(50)
+        .lean(),
       AuditLog.find({
         $or: [
           { entityType: "employee", entityId: { $in: teamObjectIds } },
@@ -239,6 +252,7 @@ router.get("/", async (req, res) => {
         ...todayCounts,
         notClockedIn: Math.max(0, teamIds.length - todayCounts.recorded),
       },
+      todayAttendanceRecords: todayRecords.map((record) => attendanceView(record)),
       reviews: { draftsToComplete: reviewsToComplete },
       recentActivity: recentLogs.map(auditView),
       announcements,

@@ -12,7 +12,7 @@ import { authenticate, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { bodyOf, paginationMeta, paramOf, queryOf, sendData } from '../lib/http.js';
 import { badRequest, conflict, forbidden, notFound, unprocessable } from '../lib/errors.js';
-import { localDateString } from '../lib/dates.js';
+import { localDateString, minutesLate, isWithinOfficeHours } from '../lib/dates.js';
 import { recordAudit } from '../lib/audit.js';
 import { getTeamEmployeeIds, isAdminOrHr, isManager } from '../lib/permissions.js';
 import { attendanceView } from '../lib/serialize.js';
@@ -30,10 +30,7 @@ type ManualInput = z.output<typeof attendanceManualSchema>;
 const ATTENDANCE_POPULATE = { path: 'employee', select: 'employeeId firstName lastName' };
 const CORRECTION_POPULATE = { path: 'corrections.changedBy', select: 'name' };
 
-function isLateClockIn(date: Date): boolean {
-  const minutes = date.getHours() * 60 + date.getMinutes();
-  return minutes > 9 * 60 + 15;
-}
+/** Removed inline isLateClockIn — use dates.ts helpers instead. */
 
 async function requireOwnEmployee(user: AuthUser) {
   if (!user.employeeId) {
@@ -129,12 +126,21 @@ router.post('/clock-in', validate(clockSchema), async (req, res) => {
     throw conflict('You already clocked in today.', 'ALREADY_CLOCKED_IN');
   }
 
+  if (!isWithinOfficeHours(now)) {
+    throw unprocessable('Clock-in is only allowed during office hours.', [
+      { path: 'clockIn', message: 'You can only clock in during office hours.' },
+    ]);
+  }
+
+  const lateMinutes = minutesLate(now);
+  const isLate = lateMinutes > 0;
+
   const record = await Attendance.create({
     employee: employee._id,
     date,
     clockIn: now,
     clockOut: null,
-    status: isLateClockIn(now) ? 'late' : 'present',
+    status: isLate ? 'late' : 'present',
     notes: notes ?? '',
     createdBy: user.id,
     updatedBy: user.id,
@@ -145,12 +151,12 @@ router.post('/clock-in', validate(clockSchema), async (req, res) => {
     action: 'attendance.clock_in',
     entityType: 'attendance',
     entityId: String(record._id),
-    summary: `${employee.firstName} ${employee.lastName} clocked in`,
-    metadata: { employeeId: String(employee._id), date },
+    summary: `${employee.firstName} ${employee.lastName} clocked in${isLate ? ` (late by ${lateMinutes} minutes)` : ''}`,
+    metadata: { employeeId: String(employee._id), date, minutesLate: lateMinutes },
   });
 
   const populated = await Attendance.findById(record._id).populate(ATTENDANCE_POPULATE).lean();
-  sendData(res, attendanceView(populated), null, 201);
+  sendData(res, attendanceView(populated, lateMinutes), null, 201);
 });
 
 router.post('/clock-out', validate(clockSchema), async (req, res) => {

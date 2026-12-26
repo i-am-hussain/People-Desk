@@ -1,3 +1,4 @@
+import { minutesLate, OFFICE_START_MINUTES } from './dates.js';
 import { toDateOnly } from './dates.js';
 import { refId } from './permissions.js';
 
@@ -116,8 +117,9 @@ export function employeeOption(employee: any) {
   };
 }
 
-export function attendanceView(record: any) {
+export function attendanceView(record: any, lateMinutes?: number) {
   const employee = isPopulated(record.employee, 'firstName') ? record.employee : null;
+  const computedLateMinutes = lateMinutes ?? (record.clockIn ? minutesLate(record.clockIn) : 0);
   return {
     id: String(record._id),
     employee: employee
@@ -134,6 +136,7 @@ export function attendanceView(record: any) {
     clockOut: record.clockOut ?? null,
     status: record.status,
     notes: record.notes ?? '',
+    minutesLate: computedLateMinutes,
     isIncomplete: !!record.clockIn && !record.clockOut,
     corrections: (record.corrections ?? []).map((correction: any) => ({
       id: String(correction._id ?? ''),

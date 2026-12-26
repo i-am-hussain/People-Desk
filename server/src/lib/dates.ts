@@ -1,3 +1,26 @@
+/** Office hours start/end in HH:mm (local time). Configurable via env. */
+export const OFFICE_START_MINUTES = 9 * 60; // 09:00
+export const OFFICE_END_MINUTES = 20 * 60; // 20:00
+export const LATE_GRACE_MINUTES = 15; // allowed late grace window
+
+/** Convert a Date to minutes-since-midnight in local time. */
+export function minutesOfDay(date: Date): number {
+  return date.getHours() * 60 + date.getMinutes();
+}
+
+/** True when the given date falls within office hours. */
+export function isWithinOfficeHours(date: Date): boolean {
+  const minutes = minutesOfDay(date);
+  return minutes >= OFFICE_START_MINUTES && minutes <= OFFICE_END_MINUTES;
+}
+
+/** Minutes the given date is past the office start (0 if on time or early). */
+export function minutesLate(date: Date): number {
+  const minutes = minutesOfDay(date);
+  const late = minutes - OFFICE_START_MINUTES;
+  return late > 0 ? late : 0;
+}
+
 /** Convert a stored Date (UTC midnight) to a YYYY-MM-DD string. */
 export function toDateOnly(value: Date | string | null | undefined): string | null {
   if (!value) return null;

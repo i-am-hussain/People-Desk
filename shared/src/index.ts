@@ -10,6 +10,10 @@ export const EMPLOYMENT_STATUSES = ['active', 'probation', 'on_leave', 'terminat
 
 export const ATTENDANCE_STATUSES = ['present', 'late', 'remote', 'absent'] as const;
 
+/** Office hours in HH:mm format (e.g. '09:00' means 9 AM start). */
+export const OFFICE_HOURS_START = '09:00';
+export const OFFICE_HOURS_END = '20:00';
+
 export const LEAVE_TYPES = ['annual', 'sick', 'casual', 'unpaid', 'parental', 'other'] as const;
 export const LEAVE_STATUSES = ['pending', 'approved', 'rejected', 'withdrawn'] as const;
 

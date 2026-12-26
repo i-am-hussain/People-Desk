@@ -491,7 +491,7 @@ export default function AttendancePage() {
           <ul className="mt-3 space-y-2 text-sm text-slate-600">
             <li className="flex gap-2">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
-              One record per employee per day. Clocking in after 09:15 is marked as late.
+              One record per employee per day. Clock-in is only allowed during office hours (09:00-20:00). Clocking in after 09:00 is marked as late, with the delay shown in minutes.
             </li>
             <li className="flex gap-2">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
@@ -624,7 +624,12 @@ export default function AttendancePage() {
                         <p className="font-mono text-xs text-slate-500">{record.employee.employeeId ?? ""}</p>
                       </td>
                       <td className="table-td whitespace-nowrap">{formatDate(record.date)}</td>
-                      <td className="table-td whitespace-nowrap">{formatTime(record.clockIn)}</td>
+                      <td className="table-td whitespace-nowrap">
+                        {formatTime(record.clockIn)}
+                        {record.minutesLate && record.minutesLate > 0 ? (
+                          <span className="ml-2 text-xs font-medium text-rose-600">+{record.minutesLate}m</span>
+                        ) : null}
+                      </td>
                       <td className="table-td whitespace-nowrap">{formatTime(record.clockOut)}</td>
                       <td className="table-td">
                         <StatusBadge status={record.status} />

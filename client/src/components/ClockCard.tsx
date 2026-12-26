@@ -86,6 +86,12 @@ export function ClockCard({ onChanged }: { onChanged?: () => void }) {
             <span className="text-slate-500">Clock in</span>
             <span className="font-medium text-slate-800">{formatTime(todayRecord.clockIn)}</span>
           </div>
+          {todayRecord.minutesLate && todayRecord.minutesLate > 0 ? (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-slate-500">Late by</span>
+              <span className="font-medium text-rose-600">{todayRecord.minutesLate} min</span>
+            </div>
+          ) : null}
           <div className="flex items-center justify-between text-sm">
             <span className="text-slate-500">Clock out</span>
             <span className="font-medium text-slate-800">{formatTime(todayRecord.clockOut)}</span>
